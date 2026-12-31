@@ -2,12 +2,13 @@
 
 [![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-000000.svg)](LICENSE)
 [![Data License: CC BY 4.0](https://img.shields.io/badge/Data%20License-CC%20BY%204.0-000000.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Datasets: 18 Live Parquet](https://img.shields.io/badge/Parquet%20Datasets-18%20Live-000000.svg)](https://github.com/tqpqpqp/sumlator-open-datasets)
+[![Datasets: 18 Live Parquet](https://img.shields.io/badge/Parquet%20Datasets-20%20Live-000000.svg)](https://github.com/tqpqpqp/sumlator-open-datasets)
 [![DuckDB httpfs](https://img.shields.io/badge/DuckDB-httpfs%20Verified-000000.svg)](scripts/run_all.py)
 [![Hugging Face Hub](https://img.shields.io/badge/Hugging%20Face-20%20CC%20BY%204.0%20Datasets-000000.svg)](https://huggingface.co/datasets/sumlator/sumlator-open-web-datasets)
 
-Reproducible **DuckDB `httpfs`** SQL recipes and copy-paste 1-liners querying all **18 live CC BY 4.0 Parquet datasets** published by [Sumlator](https://sumlator.com/datasets) (`tqpqpqp/sumlator-open-datasets`, release `2026-12`) directly over HTTPS — **zero downloads, zero API keys, zero login**.
+Reproducible **DuckDB `httpfs`** SQL recipes and copy-paste 1-liners querying all **20 live CC BY 4.0 Parquet datasets** published by [Sumlator](https://sumlator.com/datasets) (`tqpqpqp/sumlator-open-datasets`, release `2026-12`) directly over HTTPS — **zero downloads, zero API keys, zero login**.
 
+- **Interactive Cookbook Portal (GitHub Pages):** https://tqpqpqp.github.io/sumlator-duckdb-cookbook/
 - **Interactive Web Explorer (Raw HTML/Header/Tech Search):** https://sumlator.com/explorer
 - **Open Datasets Portal & Methodology:** https://sumlator.com/datasets
 - **SHA-256 Empirical Research Reports:** https://sumlator.com/reports
@@ -25,10 +26,18 @@ Run any standalone recipe directly from your terminal (DuckDB v1.0+ / v2.0+):
 duckdb < queries/01_security_cliff.sql
 ```
 
-Or run the entire 7-file, 24-query verification suite via Python (`pip install duckdb`):
+Or run the entire 8-file, 28-query verification suite via Python (`pip install duckdb`):
 
 ```bash
 python scripts/run_all.py
+```
+
+Or query any of the **20 datasets** directly from the **[Hugging Face Hub mirror](https://huggingface.co/datasets/sumlator/sumlator-open-web-datasets)** using DuckDB's native `hf://` URI:
+
+```sql
+SELECT cohort_key, ROUND(zero_big4_sovereign_all4_pct, 1) AS zero_big4_pct, ROUND(cf_dns_and_host_spof_pct, 1) AS cf_spof_pct
+FROM read_parquet('hf://datasets/sumlator/sumlator-open-web-datasets/data/infra-spof-concentration-6m-2026-12.parquet')
+WHERE record_type = 'country_spof' ORDER BY zero_big4_sovereign_all4_pct DESC LIMIT 10;
 ```
 
 ---
@@ -46,6 +55,7 @@ Every `.sql` file below was executed live over HTTPS via DuckDB `httpfs` and ver
 | [`queries/05_cve_exposure.sql`](queries/05_cve_exposure.sql) | `#05` | Aggregate web CVE passive telemetry with explicit `high`-confidence vs OS-backport `advisory` noise separation, Top CISA KEV CVEs by EPSS & exposure |
 | [`queries/06_tech_stack_gravity_and_migrations.sql`](queries/06_tech_stack_gravity_and_migrations.sql) | `#17`, `#13`, `#08` | Highest-lift organic tech pairings (`4.26M` sites), longitudinal CMS/framework net migrations & retention, best Grade A/A+ stacks |
 | [`queries/07_dns_tld_and_commercial_signals.sql`](queries/07_dns_tld_and_commercial_signals.sql) | `#06`, `#15`, `#11`, `#07`, `#01`+`#02` | Enterprise-skew DNS/Email/CA providers (`6.01M` domains), Top-100K elite-density TLDs, Payments/CMP adoption, Brand Ownership cluster precision, live Top-100K join |
+| [`queries/08_infra_spof_and_gdpr_privacy.sql`](queries/08_infra_spof_and_gdpr_privacy.sql) | `#19`, `#20` (+ `hf://`) | 4-layer web infra SPOF & Big-4 dependency (`6.58M` DNS), DORA Zero-Big-4 sovereignty, GDPR Cookie CMP & privacy-first analytics (`4.37M`), programmatic SSP density via `hf://` |
 
 ---
 
@@ -64,11 +74,15 @@ Every `.sql` file below was executed live over HTTPS via DuckDB `httpfs` and ver
     <td><img alt="Global 64-Country Web Security Maturity Index" src="https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/charts/country-web-security-index-2026.svg" width="440" /></td>
     <td><img alt="Web Tech Stack Co-Occurrence Gravity Matrix (4.26M Sites)" src="https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/charts/web-tech-cooccurrence-gravity-4m.svg" width="440" /></td>
   </tr>
+  <tr>
+    <td><img alt="Global 4-Layer Web Infrastructure SPOF & Vendor Concentration Index (6.58M Domains)" src="https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/charts/infra-spof-concentration-6m.svg" width="440" /></td>
+    <td><img alt="Global GDPR CMP, Privacy Analytics & Ad-Tech Density Benchmark (4.37M Sites)" src="https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/charts/gdpr-cmp-analytics-adtech-density-4m.svg" width="440" /></td>
+  </tr>
 </table>
 
 ---
 
-## 18 Live Copy-Paste DuckDB `httpfs` 1-Liners (All 18 Parquet Datasets)
+## 20 Live Copy-Paste DuckDB `httpfs` 1-Liners (All 20 Parquet Datasets)
 
 Every query below runs in under 1 second with `duckdb -c "..."` (ensure `INSTALL httpfs; LOAD httpfs;` once).
 
@@ -216,13 +230,29 @@ WHERE record_type='pairwise_divergence' AND tier='top_100k' ORDER BY jaccard_pct
 ```
 > Highest pairwise Top-100K agreement: `Majestic <-> Open PageRank` (`49.7%` Jaccard, `rho 0.688`), `Tranco <-> Host.io` (`39.6%` Jaccard, `rho 0.746`), `CF Radar <-> Tranco` (`36.2%` Jaccard, `rho 0.518`).
 
+### 19. Global 4-Layer Web Infrastructure SPOF & Vendor Concentration (`6.58M` Domains)
+```sql
+SELECT cohort_key AS industry, total_dns_domains, ROUND(mean_4layer_hhi, 0) AS mean_hhi, ROUND(cf_dns_and_host_spof_pct, 1) AS cf_spof_pct, ROUND(big4_any_layer_all4_pct, 1) AS big4_pct
+FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/infra-spof-concentration-6m-2026-12.parquet')
+WHERE record_type = 'industry_spof' ORDER BY cf_dns_and_host_spof_pct DESC LIMIT 5;
+```
+> Highest Cloudflare DNS+Host dual-layer SPOF industries: `gaming (76.4%, 94.8% Big-4)`, `sports (71.1%)`, `daily-news (61.9%)`, `saas-b2b (60.6%, all 4 layers > 2,500 HHI)`.
+
+### 20. Global GDPR Cookie CMP, Privacy Analytics & Ad-Tech Density (`4.37M` Sites)
+```sql
+SELECT cohort_key AS country, jurisdiction_group, ROUND(any_cmp_pct, 2) AS cmp_pct, top_cmp_vendor, ROUND(privacy_first_analytics_pct, 2) AS priv_pct
+FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/gdpr-cmp-analytics-adtech-density-4m-2026-12.parquet')
+WHERE record_type = 'country_privacy_index' ORDER BY any_cmp_pct DESC LIMIT 5;
+```
+> Top Cookie CMP adoption nations: `IT Italy (32.08%, Iubenda)`, `DK Denmark (22.09%, Cookiebot)`, `ES Spain (17.87%)`, `SE Sweden (16.97%)`, `DE Germany (16.90%, 10.16% privacy-first analytics)`.
+
 ---
 
 ## Sumlator Open-Source Ecosystem
 
 | Repository | Description |
 |---|---|
-| [`tqpqpqp/sumlator-open-datasets`](https://github.com/tqpqpqp/sumlator-open-datasets) | Upstream CC BY 4.0 Parquet (ZSTD) & CSV releases + SHA-256 checksums + 14 SVG charts |
+| [`tqpqpqp/sumlator-open-datasets`](https://github.com/tqpqpqp/sumlator-open-datasets) | Upstream CC BY 4.0 Parquet (ZSTD) & CSV releases + SHA-256 checksums + 16 SVG charts |
 | [`tqpqpqp/sumlator-mcp`](https://github.com/tqpqpqp/sumlator-mcp) | Official zero-auth remote MCP Server (20 read-only tools for Claude, Cursor, Windsurf, VS Code) |
 | [`tqpqpqp/sumlator-cli`](https://github.com/tqpqpqp/sumlator-cli) | Zero-dependency Node.js CLI for raw web stack search, reverse lookup & security audits |
 | [`tqpqpqp/sumlator-security-audit`](https://github.com/tqpqpqp/sumlator-security-audit) | Zero-dependency GitHub Action for HTTP security header, SSL/TLS, SPF/DMARC & `/llms.txt` gates |
