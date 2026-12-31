@@ -24,7 +24,7 @@ SELECT
     SUM(affected_sites) AS aggregate_site_exposures,
     ROUND(AVG(cvss_score), 2) AS avg_cvss,
     ROUND(AVG(epss_score) * 100, 2) AS avg_epss_pct
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/web-cve-exposure-aggregate-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-cve-exposure-aggregate-2026-12.parquet')
 GROUP BY confidence_tier
 ORDER BY cve_count DESC;
 
@@ -38,7 +38,7 @@ SELECT
     ROUND(epss_score * 100, 2) AS epss_pct,
     kev_date_added,
     LEFT(title, 65) AS short_title
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/web-cve-exposure-aggregate-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-cve-exposure-aggregate-2026-12.parquet')
 WHERE confidence_tier = 'high'
   AND is_kev = TRUE
 ORDER BY affected_sites DESC
@@ -52,7 +52,7 @@ SELECT
     MAX(affected_sites) AS peak_single_cve_sites,
     ROUND(MAX(cvss_score), 1) AS max_cvss,
     ROUND(MAX(epss_score) * 100, 2) AS max_epss_pct
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/web-cve-exposure-aggregate-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-cve-exposure-aggregate-2026-12.parquet')
 WHERE confidence_tier = 'high'
 GROUP BY tech_slug
 ORDER BY peak_single_cve_sites DESC

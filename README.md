@@ -2,19 +2,19 @@
 
 [![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-000000.svg)](LICENSE)
 [![Data License: CC BY 4.0](https://img.shields.io/badge/Data%20License-CC%20BY%204.0-000000.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Datasets: 18 Live Parquet](https://img.shields.io/badge/Parquet%20Datasets-20%20Live-000000.svg)](https://github.com/tqpqpqp/sumlator-open-datasets)
+[![Datasets: 18 Live Parquet](https://img.shields.io/badge/Parquet%20Datasets-20%20Live-000000.svg)](https://github.com/sumlator/sumlator-open-datasets)
 [![DuckDB httpfs](https://img.shields.io/badge/DuckDB-httpfs%20Verified-000000.svg)](scripts/run_all.py)
 [![Hugging Face Hub](https://img.shields.io/badge/Hugging%20Face-20%20CC%20BY%204.0%20Datasets-000000.svg)](https://huggingface.co/datasets/sumlator/sumlator-open-web-datasets)
 [![Kaggle Datasets](https://img.shields.io/badge/Kaggle-20%20CC%20BY%204.0%20Datasets-000000.svg)](https://www.kaggle.com/datasets/sumlator/sumlator-open-web-datasets-2026-12)
 
-Reproducible **DuckDB `httpfs`** SQL recipes and copy-paste 1-liners querying all **20 live CC BY 4.0 Parquet datasets** published by [Sumlator](https://sumlator.com/datasets) (`tqpqpqp/sumlator-open-datasets`, release `2026-12`) directly over HTTPS — **zero downloads, zero API keys, zero login**.
+Reproducible **DuckDB `httpfs`** SQL recipes and copy-paste 1-liners querying all **20 live CC BY 4.0 Parquet datasets** published by [Sumlator](https://sumlator.com/datasets) (`sumlator/sumlator-open-datasets`, release `2026-12`) directly over HTTPS — **zero downloads, zero API keys, zero login**.
 
-- **Interactive Cookbook Portal (GitHub Pages):** https://tqpqpqp.github.io/sumlator-duckdb-cookbook/
+- **Interactive Cookbook Portal (GitHub Pages):** https://sumlator.github.io/sumlator-duckdb-cookbook/
 - **Interactive Web Explorer (Raw HTML/Header/Tech Search):** https://sumlator.com/explorer
 - **Open Datasets Portal & Methodology:** https://sumlator.com/datasets
 - **SHA-256 Empirical Research Reports:** https://sumlator.com/reports
 - **API & Zero-Auth MCP Server Docs:** https://sumlator.com/developers
-- **Upstream Parquet & CSV Repository:** https://github.com/tqpqpqp/sumlator-open-datasets
+- **Upstream Parquet & CSV Repository:** https://github.com/sumlator/sumlator-open-datasets
 - **Hugging Face Hub (`hf://` Direct DuckDB Mirror):** https://huggingface.co/sumlator · https://huggingface.co/datasets/sumlator/sumlator-open-web-datasets
 - **Kaggle Open Datasets Mirror (`8` Public Repos · `20` CC BY 4.0 Parquet Sets):** https://www.kaggle.com/datasets/sumlator/sumlator-open-web-datasets-2026-12
 
@@ -65,20 +65,20 @@ Every `.sql` file below was executed live over HTTPS via DuckDB `httpfs` and ver
 
 <table>
   <tr>
-    <td><img alt="Multi-Source Web Ranking Divergence (9 Sources, 19.39M Apex Domains)" src="https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/charts/multisource-web-ranking-divergence-19m.svg" width="440" /></td>
-    <td><img alt="Hosting Provider & ASN Security Posture Benchmark (Top 500 ASNs)" src="https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/charts/hosting-asn-security-posture-6m.svg" width="440" /></td>
+    <td><img alt="Multi-Source Web Ranking Divergence (9 Sources, 19.39M Apex Domains)" src="https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/charts/multisource-web-ranking-divergence-19m.svg" width="440" /></td>
+    <td><img alt="Hosting Provider & ASN Security Posture Benchmark (Top 500 ASNs)" src="https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/charts/hosting-asn-security-posture-6m.svg" width="440" /></td>
   </tr>
   <tr>
-    <td><img alt="AI Crawler robots.txt Blocking Across 2.31M Sites" src="https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/charts/ai-crawler-blocking-6m.svg" width="440" /></td>
-    <td><img alt="Web CVE OS-Backporting Noise vs High-Confidence Telemetry" src="https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/charts/cve-backporting-noise-6m.svg" width="440" /></td>
+    <td><img alt="AI Crawler robots.txt Blocking Across 2.31M Sites" src="https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/charts/ai-crawler-blocking-6m.svg" width="440" /></td>
+    <td><img alt="Web CVE OS-Backporting Noise vs High-Confidence Telemetry" src="https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/charts/cve-backporting-noise-6m.svg" width="440" /></td>
   </tr>
   <tr>
-    <td><img alt="Global 64-Country Web Security Maturity Index" src="https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/charts/country-web-security-index-2026.svg" width="440" /></td>
-    <td><img alt="Web Tech Stack Co-Occurrence Gravity Matrix (4.26M Sites)" src="https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/charts/web-tech-cooccurrence-gravity-4m.svg" width="440" /></td>
+    <td><img alt="Global 64-Country Web Security Maturity Index" src="https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/charts/country-web-security-index-2026.svg" width="440" /></td>
+    <td><img alt="Web Tech Stack Co-Occurrence Gravity Matrix (4.26M Sites)" src="https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/charts/web-tech-cooccurrence-gravity-4m.svg" width="440" /></td>
   </tr>
   <tr>
-    <td><img alt="Global 4-Layer Web Infrastructure SPOF & Vendor Concentration Index (6.58M Domains)" src="https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/charts/infra-spof-concentration-6m.svg" width="440" /></td>
-    <td><img alt="Global GDPR CMP, Privacy Analytics & Ad-Tech Density Benchmark (4.37M Sites)" src="https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/charts/gdpr-cmp-analytics-adtech-density-4m.svg" width="440" /></td>
+    <td><img alt="Global 4-Layer Web Infrastructure SPOF & Vendor Concentration Index (6.58M Domains)" src="https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/charts/infra-spof-concentration-6m.svg" width="440" /></td>
+    <td><img alt="Global GDPR CMP, Privacy Analytics & Ad-Tech Density Benchmark (4.37M Sites)" src="https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/charts/gdpr-cmp-analytics-adtech-density-4m.svg" width="440" /></td>
   </tr>
 </table>
 
@@ -91,7 +91,7 @@ Every query below runs in under 1 second with `duckdb -c "..."` (ensure `INSTALL
 ### 1. Top 100K Global Rankings (8-Source RRF Consensus)
 ```sql
 SELECT global_rank, domain, primary_country, crux_rank, tranco_rank, ROUND(pagerank, 2) AS pr
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/top-100k-rankings.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/top-100k-rankings.parquet')
 ORDER BY global_rank LIMIT 5;
 ```
 > Top 3 live rows: `#1 google.com (US, PR 9.99)`, `#2 facebook.com (US, PR 9.95)`, `#3 youtube.com (US, PR 9.87)`.
@@ -99,7 +99,7 @@ ORDER BY global_rank LIMIT 5;
 ### 2. Top 100K Web Tech Stack & Infrastructure
 ```sql
 SELECT cdn_provider, COUNT(*) AS sites, ROUND(100.0*AVG(has_ipv6::INT),1) AS ipv6_pct, ROUND(100.0*AVG(has_dmarc::INT),1) AS dmarc_pct
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/top-100k-tech-stack.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/top-100k-tech-stack.parquet')
 WHERE cdn_provider IS NOT NULL AND cdn_provider <> '' GROUP BY 1 ORDER BY 2 DESC LIMIT 5;
 ```
 > Top 3 live CDNs: `Cloudflare (2,882 sites, 64.7% IPv6, 79.5% DMARC)`, `Amazon CloudFront (1,002 sites, 19.2% IPv6, 88.2% DMARC)`, `Akamai (551 sites, 29.4% IPv6, 92.4% DMARC)`.
@@ -107,7 +107,7 @@ WHERE cdn_provider IS NOT NULL AND cdn_provider <> '' GROUP BY 1 ORDER BY 2 DESC
 ### 3. AI Bot Blocking & `/llms.txt` Segment Summary
 ```sql
 SELECT segment, bot, total_checked, ROUND(disallow_pct, 2) AS block_pct, ROUND(llms_txt_pct, 2) AS llms_pct
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/ai-bot-blocking-and-llms-txt.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/ai-bot-blocking-and-llms-txt.parquet')
 WHERE bot = 'GPTBot' ORDER BY disallow_pct DESC;
 ```
 > Live output: `top_1k` blocks `GPTBot` at `23.92%` (`16.69%` `/llms.txt`), `top_100k` at `20.10%`, `top_10k` at `19.35%`.
@@ -115,7 +115,7 @@ WHERE bot = 'GPTBot' ORDER BY disallow_pct DESC;
 ### 4. Security Headers & Email Authentication Distribution
 ```sql
 SELECT signal, MAX(CASE WHEN segment='top_1k' THEN ROUND(present_pct,1) END) AS top1k, MAX(CASE WHEN segment='all' THEN ROUND(present_pct,1) END) AS all_web
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/security-headers-and-email-auth.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/security-headers-and-email-auth.parquet')
 WHERE signal IN ('hsts','csp','dmarc','dnssec','caa') GROUP BY 1 ORDER BY 2 DESC;
 ```
 > Live output: `DMARC 85.9% vs 77.8%`, `HSTS 63.5% vs 55.8%`, `CSP 44.3% vs 35.3%`, `CAA 36.9% vs 21.1%`.
@@ -123,7 +123,7 @@ WHERE signal IN ('hsts','csp','dmarc','dnssec','caa') GROUP BY 1 ORDER BY 2 DESC
 ### 5. Web CVE Passive Exposure Aggregate Telemetry (OS-Backport Separated)
 ```sql
 SELECT cve_id, tech_slug, affected_sites, ROUND(epss_score*100,1) AS epss_pct, is_kev
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/web-cve-exposure-aggregate-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-cve-exposure-aggregate-2026-12.parquet')
 WHERE confidence_tier='high' AND is_kev ORDER BY affected_sites DESC LIMIT 5;
 ```
 > Top high-confidence CISA KEV aggregate exposures (zero target lists): `CVE-2020-11023` (`jquery`, `292,811` sites, `85.5%` EPSS), `CVE-2026-119977` (`wordpress`, `73,431` sites), `CVE-2026-87902` (`wordpress`, `62,699` sites, `95.8%` EPSS).
@@ -131,7 +131,7 @@ WHERE confidence_tier='high' AND is_kev ORDER BY affected_sites DESC LIMIT 5;
 ### 6. DNS, Email Auth, TLS CA & Edge Infrastructure Ecosystems (`6.01M` Domains)
 ```sql
 SELECT ecosystem, name, all_count, ROUND(all_pct,2) AS all_pct, ROUND(top_10k_pct,2) AS top10k_pct, ROUND(top_10k_vs_all_ratio,1) AS skew_x
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/dns-email-ca-ecosystems-6m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/dns-email-ca-ecosystems-6m-2026-12.parquet')
 WHERE ecosystem='ca_issuer' ORDER BY all_count DESC LIMIT 5;
 ```
 > Live CA leaders: `Let's Encrypt` (`2,489,790` sites, `61.30%` overall vs `24.01%` Top-10K), `Google Trust Services` (`1,045,131`, `25.73%`), `Sectigo` (`108,407`, `2.67%`, `2.2x` enterprise skew).
@@ -139,7 +139,7 @@ WHERE ecosystem='ca_issuer' ORDER BY all_count DESC LIMIT 5;
 ### 7. Website Industry Categories (`1.09M`) & Brand Ownership Clusters (`4.67M`)
 ```sql
 SELECT name, distinct_domains, ROUND(share_pct,2) AS share_pct, ROUND(sec_grade_a_pct,1) AS grade_a_pct, top_market_country
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/category-and-ownership-clusters-summary-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/category-and-ownership-clusters-summary-2026-12.parquet')
 WHERE record_type='website_category' ORDER BY distinct_domains DESC LIMIT 5;
 ```
 > Top categories: `E-Commerce` (`177,947` domains, `45.1%` Grade A), `D2C & Brand Stores` (`111,533`, `56.9%` Grade A), `Education` (`73,862`, `21.6%` Grade A).
@@ -147,7 +147,7 @@ WHERE record_type='website_category' ORDER BY distinct_domains DESC LIMIT 5;
 ### 8. Web Tech Stack Market Share & Security Posture (`6.6M` Sites)
 ```sql
 SELECT tech_name, category, graded_sites, ROUND(grade_a_or_aplus_pct,1) AS grade_a_pct, ROUND(hsts_pct,1) AS hsts_pct
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/web-tech-stack-and-security-posture-6m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-tech-stack-and-security-posture-6m-2026-12.parquet')
 WHERE record_type='stack_security_posture' AND graded_sites>=10000 ORDER BY grade_a_or_aplus_pct DESC LIMIT 5;
 ```
 > Highest-hardened major stacks: `Shopify` (`89.3%` Grade A/A+, `93.3%` HSTS), `Ruby on Rails` (`55.6%` Grade A/A+), `Next.js` (`38.5%` Grade A/A+, `65.8%` HSTS).
@@ -155,7 +155,7 @@ WHERE record_type='stack_security_posture' AND graded_sites>=10000 ORDER BY grad
 ### 9. AI Crawler `robots.txt` Blocking & `/llms.txt` Policy (`2.31M` Sites)
 ```sql
 SELECT segment_name, MAX(CASE WHEN bot_or_metric='GPTBot' THEN ROUND(disallow_pct,1) END) AS gptbot_blk, MAX(CASE WHEN bot_or_metric='OAI-SearchBot' THEN ROUND(disallow_pct,1) END) AS search_blk
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/ai-crawlers-and-llms-txt-6m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/ai-crawlers-and-llms-txt-6m-2026-12.parquet')
 WHERE segment_type='website_category' GROUP BY 1 HAVING MAX(bots_checked)>=5000 ORDER BY 2 DESC LIMIT 5;
 ```
 > Top training-vs-search split industries: `Gaming` (`24.9%` block `GPTBot` vs `1.9%` block `OAI-SearchBot`), `Daily & World News` (`20.7%` vs `3.6%`), `News & Media` (`16.1%` vs `3.4%`).
@@ -163,7 +163,7 @@ WHERE segment_type='website_category' GROUP BY 1 HAVING MAX(bots_checked)>=5000 
 ### 10. Modern Web Protocols & Frameworks by Rank Tier
 ```sql
 SELECT name, MAX(CASE WHEN rank_tier='top_1k' THEN ROUND(adoption_pct,1) END) AS top1k, MAX(CASE WHEN rank_tier='all' THEN ROUND(adoption_pct,1) END) AS all_web, ROUND(MAX(top_1k_vs_all_ratio),2) AS ratio
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/modern-web-protocols-and-frameworks-6m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/modern-web-protocols-and-frameworks-6m-2026-12.parquet')
 WHERE category='frontend_framework' GROUP BY 1 ORDER BY 2 DESC LIMIT 5;
 ```
 > Live frontend elite skew: `Next.js` (`14.0%` Top-1K vs `4.2%` all-web = `3.35x`), `React` (`3.4%` vs `4.8%`), `Vue.js` (`2.3%` vs `1.4%` = `1.71x`).
@@ -171,7 +171,7 @@ WHERE category='frontend_framework' GROUP BY 1 ORDER BY 2 DESC LIMIT 5;
 ### 11. Payments, Analytics, Cookie CMP & B2B Signals (`3.77M` Sites)
 ```sql
 SELECT category, name, ROUND(adoption_pct,2) AS top10k_pct, ROUND(top_10k_vs_all_ratio,1) AS skew_x
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/payments-analytics-cmp-and-b2b-6m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/payments-analytics-cmp-and-b2b-6m-2026-12.parquet')
 WHERE rank_tier='top_10k' AND category='payments' ORDER BY adoption_pct DESC LIMIT 5;
 ```
 > Live Top-10K payment signals: `Stripe` (`0.47%`, `1.1x` skew), `Apple Pay` (`0.31%`), `PayPal` (`0.13%`).
@@ -179,7 +179,7 @@ WHERE rank_tier='top_10k' AND category='payments' ORDER BY adoption_pct DESC LIM
 ### 12. Global Country Web Security & Stack Index (`64` Countries)
 ```sql
 SELECT country_code, country_name, ROUND(security_maturity_index,2) AS sec_idx, ROUND(dmarc_pct,1) AS dmarc_pct, ROUND(http3_pct,1) AS h3_pct
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/country-web-security-and-stack-index-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/country-web-security-and-stack-index-2026-12.parquet')
 ORDER BY security_maturity_index DESC LIMIT 5;
 ```
 > Top 3 nations: `SG Singapore (56.66 index, 63.8% DMARC, 43.6% HTTP/3)`, `AU Australia (56.28, 78.5% DMARC, 52.1% HTTP/3)`, `NZ New Zealand (55.25, 72.4% DMARC)`.
@@ -187,7 +187,7 @@ ORDER BY security_maturity_index DESC LIMIT 5;
 ### 13. E-Commerce, CMS Rank Tiers & Longitudinal Migrations
 ```sql
 SELECT name, mig_before_sites, mig_after_sites, mig_net_change, ROUND(mig_retention_pct,1) AS ret_pct
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/ecommerce-cms-and-migrations-6m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/ecommerce-cms-and-migrations-6m-2026-12.parquet')
 WHERE record_type='longitudinal_migration' ORDER BY mig_net_change DESC LIMIT 5;
 ```
 > Top net gainers: `Cloudflare (+228 net, 99.1% retention)`, `Nginx (+183 net, 97.8% retention)`, `Astro (+80 net, 99.2% retention)`.
@@ -195,7 +195,7 @@ WHERE record_type='longitudinal_migration' ORDER BY mig_net_change DESC LIMIT 5;
 ### 14. Web Centralization, Cloud/ASN HHI & Cross-Border Sovereignty
 ```sql
 SELECT rank_tier, total_sites, ROUND(cr1_pct,1) AS cr1, ROUND(cr3_pct,1) AS cr3, ROUND(hhi_index,0) AS hhi
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/web-centralization-cloud-asn-6m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-centralization-cloud-asn-6m-2026-12.parquet')
 WHERE record_type='asn_concentration' ORDER BY total_sites;
 ```
 > Live ASN concentration: `top_1k` (`CR1 19.7%, CR3 43.8%, HHI 821`), `top_10k` (`CR1 23.7%, CR3 46.2%, HHI 957`), `top_100k` (`CR1 31.3%, CR3 50.0%, HHI 1,260`).
@@ -203,7 +203,7 @@ WHERE record_type='asn_concentration' ORDER BY total_sites;
 ### 15. Global TLD Economy, Elite Density & Security (`19.39M` Domains)
 ```sql
 SELECT tld, tld_class, ranked_domains, ROUND(elite_density_top_100k_pct,2) AS top100k_pct, ROUND(security_maturity_index,1) AS sec_idx
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/tld-economy-and-security-19m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/tld-economy-and-security-19m-2026-12.parquet')
 WHERE ranked_domains>=25000 ORDER BY elite_density_top_100k_pct DESC LIMIT 5;
 ```
 > Top elite-density TLDs: `.io` (`1.63%` in Top-100K, `40.8` sec index), `.ai` (`1.20%` in Top-100K, `52.8` sec index), `.tw` (`1.06%`).
@@ -211,7 +211,7 @@ WHERE ranked_domains>=25000 ORDER BY elite_density_top_100k_pct DESC LIMIT 5;
 ### 16. Hosting Provider & ASN Security Posture (Top `500` ASNs, `3.43M` Sites)
 ```sql
 SELECT asn, asn_name, provider_group, domains_crawled, ROUND(security_index_score,1) AS sec_idx
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/hosting-asn-security-posture-6m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/hosting-asn-security-posture-6m-2026-12.parquet')
 WHERE domains_crawled>=10000 ORDER BY security_index_score DESC LIMIT 5;
 ```
 > Top ASNs (`>=10K` sites): `AS29222 Infomaniak (56.1)`, `AS30148 Sucuri (55.9)`, `AS47583 Hostinger (51.0)`.
@@ -219,7 +219,7 @@ WHERE domains_crawled>=10000 ORDER BY security_index_score DESC LIMIT 5;
 ### 17. Web Tech Stack Co-Occurrence Gravity Matrix (Top `500` Pairs, `4.26M` Sites)
 ```sql
 SELECT tech_a_name || ' + ' || tech_b_name AS pair, cooccurrence_sites, ROUND(lift,1) AS lift, ROUND(hsts_pct,1) AS hsts_pct
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/web-tech-cooccurrence-gravity-4m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-tech-cooccurrence-gravity-4m-2026-12.parquet')
 WHERE signal_class='organic_stack_pairing' AND cooccurrence_sites>=10000 ORDER BY lift DESC LIMIT 5;
 ```
 > Strongest organic gravity pairs: `Klaviyo + Shop Pay (41.0x lift, 99.7% HSTS)`, `Apple Pay + Klaviyo (35.4x lift)`, `Klaviyo + Shopify (33.9x lift)`.
@@ -227,7 +227,7 @@ WHERE signal_class='organic_stack_pairing' AND cooccurrence_sites>=10000 ORDER B
 ### 18. Multi-Source Web Ranking Divergence (`9` Sources, `19.39M` Apex Domains)
 ```sql
 SELECT source_a, source_b, intersection_count, ROUND(jaccard_pct,1) AS jaccard_pct, ROUND(spearman_rho,3) AS rho
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/multisource-web-ranking-divergence-19m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/multisource-web-ranking-divergence-19m-2026-12.parquet')
 WHERE record_type='pairwise_divergence' AND tier='top_100k' ORDER BY jaccard_pct DESC LIMIT 5;
 ```
 > Highest pairwise Top-100K agreement: `Majestic <-> Open PageRank` (`49.7%` Jaccard, `rho 0.688`), `Tranco <-> Host.io` (`39.6%` Jaccard, `rho 0.746`), `CF Radar <-> Tranco` (`36.2%` Jaccard, `rho 0.518`).
@@ -235,7 +235,7 @@ WHERE record_type='pairwise_divergence' AND tier='top_100k' ORDER BY jaccard_pct
 ### 19. Global 4-Layer Web Infrastructure SPOF & Vendor Concentration (`6.58M` Domains)
 ```sql
 SELECT cohort_key AS industry, total_dns_domains, ROUND(mean_4layer_hhi, 0) AS mean_hhi, ROUND(cf_dns_and_host_spof_pct, 1) AS cf_spof_pct, ROUND(big4_any_layer_all4_pct, 1) AS big4_pct
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/infra-spof-concentration-6m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/infra-spof-concentration-6m-2026-12.parquet')
 WHERE record_type = 'industry_spof' ORDER BY cf_dns_and_host_spof_pct DESC LIMIT 5;
 ```
 > Highest Cloudflare DNS+Host dual-layer SPOF industries: `gaming (76.4%, 94.8% Big-4)`, `sports (71.1%)`, `daily-news (61.9%)`, `saas-b2b (60.6%, all 4 layers > 2,500 HHI)`.
@@ -243,7 +243,7 @@ WHERE record_type = 'industry_spof' ORDER BY cf_dns_and_host_spof_pct DESC LIMIT
 ### 20. Global GDPR Cookie CMP, Privacy Analytics & Ad-Tech Density (`4.37M` Sites)
 ```sql
 SELECT cohort_key AS country, jurisdiction_group, ROUND(any_cmp_pct, 2) AS cmp_pct, top_cmp_vendor, ROUND(privacy_first_analytics_pct, 2) AS priv_pct
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/gdpr-cmp-analytics-adtech-density-4m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/gdpr-cmp-analytics-adtech-density-4m-2026-12.parquet')
 WHERE record_type = 'country_privacy_index' ORDER BY any_cmp_pct DESC LIMIT 5;
 ```
 > Top Cookie CMP adoption nations: `IT Italy (32.08%, Iubenda)`, `DK Denmark (22.09%, Cookiebot)`, `ES Spain (17.87%)`, `SE Sweden (16.97%)`, `DE Germany (16.90%, 10.16% privacy-first analytics)`.
@@ -254,11 +254,11 @@ WHERE record_type = 'country_privacy_index' ORDER BY any_cmp_pct DESC LIMIT 5;
 
 | Repository | Description |
 |---|---|
-| [`tqpqpqp/sumlator-open-datasets`](https://github.com/tqpqpqp/sumlator-open-datasets) | Upstream CC BY 4.0 Parquet (ZSTD) & CSV releases + SHA-256 checksums + 16 SVG charts |
-| [`tqpqpqp/sumlator-mcp`](https://github.com/tqpqpqp/sumlator-mcp) | Official zero-auth MCP Server `v2.0.0` (20 tools — Official MCP Registry Triple Distribution: Remote + npm + GHCR) |
-| [`tqpqpqp/sumlator-cli`](https://github.com/tqpqpqp/sumlator-cli) | Zero-dependency v2.0.0 CLI (`npm`, [Homebrew](https://github.com/tqpqpqp/homebrew-tap), [Scoop](https://github.com/tqpqpqp/scoop-bucket), GHCR) for web stack search, backlinks, CVEs & audits |
-| [`tqpqpqp/sumlator-security-audit`](https://github.com/tqpqpqp/sumlator-security-audit) | Zero-dependency GitHub Action for HTTP security header, SSL/TLS, SPF/DMARC & `/llms.txt` gates |
-| [`tqpqpqp/sumlator-sheets`](https://github.com/tqpqpqp/sumlator-sheets) | Free Google Sheets Apps Script formulas (`=SUMLATOR_RANK`, `=SUMLATOR_TECH`, `=SUMLATOR_SECURITY`) |
+| [`sumlator/sumlator-open-datasets`](https://github.com/sumlator/sumlator-open-datasets) | Upstream CC BY 4.0 Parquet (ZSTD) & CSV releases + SHA-256 checksums + 16 SVG charts |
+| [`sumlator/sumlator-mcp`](https://github.com/sumlator/sumlator-mcp) | Official zero-auth MCP Server `v2.0.0` (20 tools — Official MCP Registry Triple Distribution: Remote + npm + GHCR) |
+| [`sumlator/sumlator-cli`](https://github.com/sumlator/sumlator-cli) | Zero-dependency v2.0.0 CLI (`npm`, [Homebrew](https://github.com/sumlator/homebrew-tap), [Scoop](https://github.com/sumlator/scoop-bucket), GHCR) for web stack search, backlinks, CVEs & audits |
+| [`sumlator/sumlator-security-audit`](https://github.com/sumlator/sumlator-security-audit) | Zero-dependency GitHub Action for HTTP security header, SSL/TLS, SPF/DMARC & `/llms.txt` gates |
+| [`sumlator/sumlator-sheets`](https://github.com/sumlator/sumlator-sheets) | Free Google Sheets Apps Script formulas (`=SUMLATOR_RANK`, `=SUMLATOR_TECH`, `=SUMLATOR_SECURITY`) |
 
 ## Citation & License
 

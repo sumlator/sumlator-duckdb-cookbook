@@ -23,5 +23,5 @@ SOFTWARE.
 ---
 Note on Upstream Data License:
 All SQL queries in this repository read live Parquet files hosted at
-https://github.com/tqpqpqp/sumlator-open-datasets, which are published under
+https://github.com/sumlator/sumlator-open-datasets, which are published under
 the Creative Commons Attribution 4.0 International License (CC BY 4.0).

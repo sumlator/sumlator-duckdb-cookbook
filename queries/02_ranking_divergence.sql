@@ -24,7 +24,7 @@ SELECT
     ROUND(overlap_coeff_pct, 2) AS overlap_pct,
     ROUND(spearman_rho, 3) AS spearman_rho,
     median_abs_rank_gap
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/multisource-web-ranking-divergence-19m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/multisource-web-ranking-divergence-19m-2026-12.parquet')
 WHERE record_type = 'pairwise_divergence'
   AND tier = 'top_100k'
 ORDER BY jaccard_pct DESC
@@ -39,7 +39,7 @@ SELECT
     ROUND(hsts_pct, 2) AS hsts_pct,
     ROUND(csp_pct, 2) AS csp_pct,
     ROUND(security_grade_a_pct, 2) AS grade_a_pct
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/multisource-web-ranking-divergence-19m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/multisource-web-ranking-divergence-19m-2026-12.parquet')
 WHERE record_type = 'consensus_distribution'
   AND tier = 'top_100k'
 ORDER BY CAST(regexp_extract(cohort_key, '([0-9]+)', 1) AS INT) DESC;
@@ -53,7 +53,7 @@ SELECT
     ROUND(majestic_share_pct, 2) AS majestic_pct,
     ROUND(browser_vs_dns_ratio, 2) AS browser_vs_dns,
     ROUND(browser_vs_backlink_ratio, 2) AS browser_vs_backlink
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/multisource-web-ranking-divergence-19m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/multisource-web-ranking-divergence-19m-2026-12.parquet')
 WHERE record_type = 'tld_source_bias'
   AND count_a >= 500
 ORDER BY browser_vs_dns_ratio DESC NULLS LAST
@@ -70,6 +70,6 @@ SELECT
     tranco_rank,
     majestic_rank,
     ROUND(pagerank, 2) AS pagerank
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/top-100k-rankings.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/top-100k-rankings.parquet')
 ORDER BY global_rank ASC
 LIMIT 15;

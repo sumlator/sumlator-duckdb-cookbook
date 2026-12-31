@@ -24,7 +24,7 @@ SELECT
     ROUND(SUM(ipv6_pct * domains_crawled) / SUM(domains_crawled), 2) AS w_ipv6_pct,
     ROUND(SUM(dmarc_pct * domains_crawled) / SUM(domains_crawled), 2) AS w_dmarc_pct,
     ROUND(SUM(security_index_score * domains_crawled) / SUM(domains_crawled), 2) AS w_sec_index
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/hosting-asn-security-posture-6m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/hosting-asn-security-posture-6m-2026-12.parquet')
 GROUP BY provider_group
 ORDER BY w_sec_index DESC;
 
@@ -40,7 +40,7 @@ SELECT
     ROUND(hsts_pct, 2) AS hsts_pct,
     ROUND(http3_pct, 2) AS http3_pct,
     ROUND(ipv6_pct, 2) AS ipv6_pct
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/hosting-asn-security-posture-6m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/hosting-asn-security-posture-6m-2026-12.parquet')
 WHERE domains_crawled >= 5000
 ORDER BY security_index_score DESC
 LIMIT 15;
@@ -55,6 +55,6 @@ SELECT
     ROUND(cr5_pct, 2) AS cr5_pct,
     ROUND(cr10_pct, 2) AS cr10_pct,
     ROUND(hhi_index, 1) AS hhi_index
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/web-centralization-cloud-asn-6m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-centralization-cloud-asn-6m-2026-12.parquet')
 WHERE record_type IN ('asn_concentration', 'hosting_concentration')
 ORDER BY record_type, total_sites ASC;

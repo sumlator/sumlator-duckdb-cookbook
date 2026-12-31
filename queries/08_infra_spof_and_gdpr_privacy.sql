@@ -23,7 +23,7 @@ SELECT
     ROUND(email_m365_pct, 1) AS m365_pct,
     ROUND(email_gws_pct, 1) AS gws_pct,
     ROUND(big4_any_layer_all4_pct, 1) AS big4_any_pct
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/infra-spof-concentration-6m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/infra-spof-concentration-6m-2026-12.parquet')
 WHERE record_type = 'industry_spof'
 ORDER BY mean_4layer_hhi DESC
 LIMIT 15;
@@ -37,7 +37,7 @@ SELECT
     ROUND(big4_any_layer_all4_pct, 1) AS big4_any_pct,
     ROUND(cf_dns_and_host_spof_pct, 1) AS cf_dual_spof_pct,
     ROUND(email_m365_pct, 1) AS m365_pct
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/infra-spof-concentration-6m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/infra-spof-concentration-6m-2026-12.parquet')
 WHERE record_type = 'country_spof'
 ORDER BY zero_big4_sovereign_all4_pct DESC
 LIMIT 15;
@@ -51,7 +51,7 @@ SELECT
     top_cmp_vendor,
     ROUND(privacy_first_analytics_pct, 2) AS privacy_analytics_pct,
     ROUND(cmp_with_raw_ga_gtm_pct, 1) AS cmp_raw_ga_gtm_pct
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/gdpr-cmp-analytics-adtech-density-4m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/gdpr-cmp-analytics-adtech-density-4m-2026-12.parquet')
 WHERE record_type = 'country_privacy_index'
 ORDER BY any_cmp_pct DESC
 LIMIT 15;

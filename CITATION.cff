@@ -6,7 +6,7 @@ authors:
   - name: "Sumlator Research"
     email: "hello@sumlator.com"
     website: "https://sumlator.com"
-repository-code: "https://github.com/tqpqpqp/sumlator-duckdb-cookbook"
+repository-code: "https://github.com/sumlator/sumlator-duckdb-cookbook"
 url: "https://sumlator.com/datasets"
 license: MIT
 version: "2026.12"
@@ -28,7 +28,7 @@ references:
     authors:
       - name: "Sumlator Research"
         website: "https://sumlator.com"
-    repository: "https://github.com/tqpqpqp/sumlator-open-datasets"
+    repository: "https://github.com/sumlator/sumlator-open-datasets"
     url: "https://sumlator.com/datasets"
     license: CC-BY-4.0
     version: "v2026.12"

@@ -24,7 +24,7 @@ SELECT
     ROUND(jaccard_pct, 2) AS jaccard_pct,
     ROUND(hsts_pct, 1) AS hsts_pct,
     ROUND(http3_pct, 1) AS http3_pct
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/web-tech-cooccurrence-gravity-4m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-tech-cooccurrence-gravity-4m-2026-12.parquet')
 WHERE signal_class = 'organic_stack_pairing'
   AND cooccurrence_sites >= 10000
 ORDER BY lift DESC
@@ -40,7 +40,7 @@ SELECT
     mig_left_sites,
     mig_net_change,
     ROUND(mig_retention_pct, 2) AS retention_pct
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/ecommerce-cms-and-migrations-6m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/ecommerce-cms-and-migrations-6m-2026-12.parquet')
 WHERE record_type = 'longitudinal_migration'
 ORDER BY mig_net_change DESC
 LIMIT 15;
@@ -54,7 +54,7 @@ SELECT
     ROUND(hsts_pct, 2) AS hsts_pct,
     ROUND(csp_pct, 2) AS csp_pct,
     ROUND(tls_valid_pct, 2) AS tls_valid_pct
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/web-tech-stack-and-security-posture-6m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-tech-stack-and-security-posture-6m-2026-12.parquet')
 WHERE record_type = 'stack_security_posture'
   AND graded_sites >= 10000
 ORDER BY grade_a_or_aplus_pct DESC

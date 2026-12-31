@@ -26,7 +26,7 @@ SELECT
         - MAX(CASE WHEN segment = 'all'  THEN present_pct END),
         2
     ) AS top1k_minus_all_pp
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/security-headers-and-email-auth.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/security-headers-and-email-auth.parquet')
 WHERE signal IN ('hsts', 'csp', 'dmarc', 'spf', 'dnssec', 'caa', 'ipv6', 'x_frame_options', 'permissions_policy', 'grade_a_plus', 'grade_a', 'grade_f')
 GROUP BY signal
 ORDER BY top1k_minus_all_pp DESC NULLS LAST;
@@ -39,7 +39,7 @@ SELECT
     MAX(CASE WHEN rank_tier = 'top_10k' THEN ROUND(adoption_pct, 2) END) AS top_10k_pct,
     MAX(CASE WHEN rank_tier = 'all'     THEN ROUND(adoption_pct, 2) END) AS all_web_pct,
     ROUND(MAX(top_1k_vs_all_ratio), 2) AS top_1k_vs_all_ratio
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/modern-web-protocols-and-frameworks-6m-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/modern-web-protocols-and-frameworks-6m-2026-12.parquet')
 WHERE category IN ('transport_protocol', 'security_protocol', 'dns_security')
 GROUP BY category, name
 ORDER BY top_1k_vs_all_ratio DESC NULLS LAST
@@ -57,6 +57,6 @@ SELECT
     ROUND(csp_pct, 2) AS csp_pct,
     ROUND(dmarc_pct, 2) AS dmarc_pct,
     ROUND(http3_pct, 2) AS http3_pct
-FROM read_parquet('https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/country-web-security-and-stack-index-2026-12.parquet')
+FROM read_parquet('https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/country-web-security-and-stack-index-2026-12.parquet')
 ORDER BY security_maturity_index DESC
 LIMIT 12;

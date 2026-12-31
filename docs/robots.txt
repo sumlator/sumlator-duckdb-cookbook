@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://tqpqpqp.github.io/sumlator-duckdb-cookbook/sitemap.xml
+Sitemap: https://sumlator.github.io/sumlator-duckdb-cookbook/sitemap.xml
