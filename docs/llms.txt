@@ -1,0 +1,27 @@
+# Sumlator DuckDB SQL Cookbook (v2026.12 — 20/20 Live Parquet Datasets)
+
+> Reproducible DuckDB `httpfs` & Hugging Face `hf://` SQL cookbook with 8 standalone `.sql` recipes (28 live-verified queries) and 20 copy-paste 1-liners querying all 20 CC BY 4.0 Sumlator Parquet datasets directly over HTTPS.
+
+## Links
+- Interactive Portal (20 SQL Cards): https://tqpqpqp.github.io/sumlator-duckdb-cookbook/
+- GitHub Repository: https://github.com/tqpqpqp/sumlator-duckdb-cookbook
+- Upstream Parquet Release: https://github.com/tqpqpqp/sumlator-open-datasets
+
+## Canonical Platform & Discovery
+- Primary Machine Guide: https://sumlator.com/llms.txt
+- OpenAPI 3.1 Spec: https://sumlator.com/api/v1/openapi.json
+- ARD 1.0 AI Catalog: https://sumlator.com/.well-known/ai-catalog.json
+- MCP Server Card: https://sumlator.com/.well-known/mcp/server-card.json
+- Official MCP Registry (`v2.0.0` Triple Distribution): https://registry.modelcontextprotocol.io/v0.1/servers/io.github.tqpqpqp%2Fsumlator-mcp/versions/latest
+- Live Raw Web Search Explorer: https://sumlator.com/explorer
+- Open Datasets Portal (20 CC BY 4.0 Parquet Sets): https://sumlator.com/datasets
+- Hugging Face Hub (8 Public CC BY 4.0 Repos): https://huggingface.co/sumlator
+- Kaggle Mirror (8 Public CC BY 4.0 Repos): https://www.kaggle.com/datasets/sumlator/sumlator-open-web-datasets-2026-12
+
+## All 6 Sumlator GitHub Pages Portals
+- https://tqpqpqp.github.io/sumlator-mcp/
+- https://tqpqpqp.github.io/sumlator-cli/
+- https://tqpqpqp.github.io/sumlator-security-audit/
+- https://tqpqpqp.github.io/sumlator-sheets/
+- https://tqpqpqp.github.io/sumlator-duckdb-cookbook/
+- https://tqpqpqp.github.io/sumlator-open-datasets/
