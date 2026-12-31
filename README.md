@@ -5,6 +5,7 @@
 [![Datasets: 18 Live Parquet](https://img.shields.io/badge/Parquet%20Datasets-20%20Live-000000.svg)](https://github.com/tqpqpqp/sumlator-open-datasets)
 [![DuckDB httpfs](https://img.shields.io/badge/DuckDB-httpfs%20Verified-000000.svg)](scripts/run_all.py)
 [![Hugging Face Hub](https://img.shields.io/badge/Hugging%20Face-20%20CC%20BY%204.0%20Datasets-000000.svg)](https://huggingface.co/datasets/sumlator/sumlator-open-web-datasets)
+[![Kaggle Datasets](https://img.shields.io/badge/Kaggle-20%20CC%20BY%204.0%20Datasets-000000.svg)](https://www.kaggle.com/datasets/sumlator/sumlator-open-web-datasets-2026-12)
 
 Reproducible **DuckDB `httpfs`** SQL recipes and copy-paste 1-liners querying all **20 live CC BY 4.0 Parquet datasets** published by [Sumlator](https://sumlator.com/datasets) (`tqpqpqp/sumlator-open-datasets`, release `2026-12`) directly over HTTPS — **zero downloads, zero API keys, zero login**.
 
@@ -15,6 +16,7 @@ Reproducible **DuckDB `httpfs`** SQL recipes and copy-paste 1-liners querying al
 - **API & Zero-Auth MCP Server Docs:** https://sumlator.com/developers
 - **Upstream Parquet & CSV Repository:** https://github.com/tqpqpqp/sumlator-open-datasets
 - **Hugging Face Hub (`hf://` Direct DuckDB Mirror):** https://huggingface.co/sumlator · https://huggingface.co/datasets/sumlator/sumlator-open-web-datasets
+- **Kaggle Open Datasets Mirror (`20` CC BY 4.0 Parquet Sets):** https://www.kaggle.com/datasets/sumlator/sumlator-open-web-datasets-2026-12
 
 ---
 
