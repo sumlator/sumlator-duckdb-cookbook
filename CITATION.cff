@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+title: "Sumlator DuckDB Cookbook: Reproducible SQL Queries for Global Web Infrastructure Parquet Datasets"
+message: "If you use these DuckDB SQL recipes or the underlying Sumlator Open Datasets in research, journalism, or engineering benchmarks, please cite this cookbook and the dataset release."
+type: software
+authors:
+  - name: "Sumlator Research"
+    email: "hello@sumlator.com"
+    website: "https://sumlator.com"
+repository-code: "https://github.com/tqpqpqp/sumlator-duckdb-cookbook"
+url: "https://sumlator.com/datasets"
+license: MIT
+version: "2026.12"
+date-released: "2026-12-31"
+keywords:
+  - duckdb
+  - parquet
+  - sql
+  - open-data
+  - internet-measurement
+  - web-security
+  - domain-rankings
+  - cybersecurity
+  - ai-crawlers
+  - cve
+references:
+  - type: dataset
+    title: "Sumlator Open Datasets (2026-12 Release — 18 CC BY 4.0 Web Infrastructure Datasets)"
+    authors:
+      - name: "Sumlator Research"
+        website: "https://sumlator.com"
+    repository: "https://github.com/tqpqpqp/sumlator-open-datasets"
+    url: "https://sumlator.com/datasets"
+    license: CC-BY-4.0
+    version: "v2026.12"
+    date-released: "2026-12-31"
