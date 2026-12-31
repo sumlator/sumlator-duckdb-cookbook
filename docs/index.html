@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sumlator DuckDB Cookbook — 18 Live httpfs Parquet SQL Recipes</title>
-  <meta name="description" content="Zero-download DuckDB httpfs SQL cookbook: 7 standalone .sql recipes (24 queries) and 18 live 1-liners querying all 18 CC BY 4.0 Sumlator Parquet web-intel datasets over HTTPS.">
+  <title>Sumlator DuckDB Cookbook — 20 Live httpfs &amp; Hugging Face hf:// Parquet SQL Recipes</title>
+  <meta name="description" content="Zero-download DuckDB httpfs &amp; Hugging Face hf:// SQL cookbook: 8 standalone .sql recipes (28 queries) and 20 live 1-liners querying all 20 CC BY 4.0 Sumlator Parquet datasets.">
   <link rel="canonical" href="https://tqpqpqp.github.io/sumlator-duckdb-cookbook/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Sumlator DuckDB Cookbook — 18 Live httpfs Parquet SQL Recipes">
-  <meta property="og:description" content="Query 18 CC BY 4.0 web infrastructure, security, CVE, AI crawler, and 19.39M ranking Parquet datasets live over HTTPS with DuckDB httpfs. Zero downloads, zero auth.">
+  <meta property="og:title" content="Sumlator DuckDB Cookbook — 20 Live httpfs &amp; hf:// Parquet SQL Recipes">
+  <meta property="og:description" content="Query all 20 CC BY 4.0 web infrastructure, security, CVE, AI crawler, SPOF, GDPR, and 19.39M ranking Parquet datasets live over HTTPS or hf:// with DuckDB. Zero downloads, zero auth.">
   <meta property="og:url" content="https://tqpqpqp.github.io/sumlator-duckdb-cookbook/">
   <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Sumlator DuckDB SQL Cookbook \u2014 18 Live httpfs Parquet Queries", "url": "https://tqpqpqp.github.io/sumlator-duckdb-cookbook/", "description": "Reproducible DuckDB httpfs SQL recipes and 18 copy-paste 1-liners querying all 18 live CC BY 4.0 Sumlator Parquet web-intelligence datasets over HTTPS."}, {"@type": "SoftwareSourceCode", "name": "Sumlator DuckDB Cookbook (sumlator-duckdb-cookbook)", "codeRepository": "https://github.com/tqpqpqp/sumlator-duckdb-cookbook", "programmingLanguage": "SQL", "runtimePlatform": "DuckDB", "license": "https://opensource.org/licenses/MIT", "version": "v2026.12", "author": {"@type": "Organization", "name": "Sumlator", "url": "https://sumlator.com"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Sumlator DuckDB SQL Cookbook \u2014 20 Live httpfs & hf:// Parquet Queries", "url": "https://tqpqpqp.github.io/sumlator-duckdb-cookbook/", "description": "Reproducible DuckDB httpfs and Hugging Face hf:// SQL recipes: 8 standalone .sql files (28 queries) and 20 live 1-liners querying all 20 CC BY 4.0 Sumlator Parquet web-intel datasets."}, {"@type": "SoftwareSourceCode", "name": "Sumlator DuckDB Cookbook (sumlator-duckdb-cookbook)", "codeRepository": "https://github.com/tqpqpqp/sumlator-duckdb-cookbook", "programmingLanguage": "SQL", "runtimePlatform": "DuckDB", "license": "https://opensource.org/licenses/MIT", "version": "v2026.12", "author": {"@type": "Organization", "name": "Sumlator", "url": "https://sumlator.com"}}]}</script>
   <style>
     :root {
       --bg: #09090b;
@@ -48,7 +48,7 @@
     nav a:hover { color: var(--fg); }
     .hero { padding: 30px 0 24px; border-bottom: 1px solid var(--border); }
     h1 { font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -0.025em; margin: 0 0 10px; line-height: 1.15; }
-    .lead { margin: 0 0 16px; max-width: 860px; color: var(--muted); font-size: 15px; }
+    .lead { margin: 0 0 16px; max-width: 880px; color: var(--muted); font-size: 15px; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 5px; font-size: 13px; font-weight: 500; text-decoration: none; border: 1px solid var(--border-strong); background: var(--panel); color: var(--fg); cursor: pointer; }
     .btn-primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
@@ -84,38 +84,51 @@
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="https://sumlator.com/datasets">Sumlator DuckDB Cookbook <span class="badge">v2026.12 · MIT + CC BY 4.0</span></a>
+      <a class="brand" href="https://sumlator.com/datasets">Sumlator DuckDB Cookbook <span class="badge">v2026.12 · 20/20 Datasets · MIT + CC BY 4.0</span></a>
       <nav aria-label="Primary links">
         <a href="https://sumlator.com/datasets">Datasets</a>
         <a href="https://sumlator.com/explorer">Raw Search</a>
+        <a href="https://huggingface.co/sumlator">Hugging Face Hub</a>
         <a href="https://tqpqpqp.github.io/sumlator-open-datasets/">Datasets Portal</a>
-        <a href="https://tqpqpqp.github.io/sumlator-mcp/">MCP Docs</a>
         <a href="https://github.com/tqpqpqp/sumlator-duckdb-cookbook">GitHub Repo</a>
       </nav>
     </header>
 
     <div class="hero">
-      <h1>Reproducible DuckDB <code>httpfs</code> SQL Cookbook (18 Live Parquet Datasets)</h1>
-      <p class="lead">Query all <strong>18 live CC BY 4.0 Parquet datasets</strong> published by <a href="https://sumlator.com/datasets">Sumlator</a> directly over HTTPS — zero local downloads, zero API keys, zero login. Every recipe and 1-liner below is verified live against DuckDB <code>httpfs</code>.</p>
+      <h1>Reproducible DuckDB <code>httpfs</code> &amp; <code>hf://</code> SQL Cookbook (20 Live Parquet Datasets)</h1>
+      <p class="lead">Query all <strong>20 live CC BY 4.0 Parquet datasets</strong> published by <a href="https://sumlator.com/datasets">Sumlator</a> directly over HTTPS from GitHub or our <a href="https://huggingface.co/datasets/sumlator/sumlator-open-web-datasets">Hugging Face Hub mirror (<code>hf://</code>)</a> — zero local downloads, zero API keys, zero login.</p>
       <div class="cta-row">
-        <button type="button" class="btn btn-primary copy-btn" data-copy="git clone https://github.com/tqpqpqp/sumlator-duckdb-cookbook.git &amp;&amp; cd sumlator-duckdb-cookbook &amp;&amp; duckdb &lt; queries/01_security_cliff.sql">Copy Quickstart</button>
+        <button type="button" class="btn btn-primary copy-btn" data-copy="git clone https://github.com/tqpqpqp/sumlator-duckdb-cookbook.git &amp;&amp; cd sumlator-duckdb-cookbook &amp;&amp; duckdb &lt; queries/08_infra_spof_and_gdpr_privacy.sql">Copy Quickstart</button>
         <a class="btn" href="https://github.com/tqpqpqp/sumlator-duckdb-cookbook/releases/tag/v2026.12">Release v2026.12</a>
+        <a class="btn" href="https://huggingface.co/datasets/sumlator/sumlator-open-web-datasets">Hugging Face (20 Configs)</a>
         <a class="btn" href="https://sumlator.com/datasets">sumlator.com/datasets</a>
         <a class="btn" href="https://sumlator.com/explorer">Raw Web Explorer</a>
-        <a class="btn" href="https://tqpqpqp.github.io/sumlator-open-datasets/">Upstream Parquet Portal</a>
       </div>
       <div class="metrics">
-        <div class="metric"><strong>18 Parquet Sets</strong><span>CC BY 4.0 · ZSTD over HTTPS</span></div>
-        <div class="metric"><strong>7 .sql Recipes</strong><span>24 live-verified SELECT queries</span></div>
+        <div class="metric"><strong>20 Parquet Sets</strong><span>CC BY 4.0 · GitHub + HF hf://</span></div>
+        <div class="metric"><strong>8 .sql Recipes</strong><span>28 live-verified SELECT queries</span></div>
         <div class="metric"><strong>19.39M+</strong><span>Multi-source ranked apex domains</span></div>
-        <div class="metric"><strong>6.01M+ / 3.43M+</strong><span>DNS/Email/CA &amp; ASN posture</span></div>
-        <div class="metric"><strong>&lt; 1 sec</strong><span>Zero-download DuckDB httpfs</span></div>
+        <div class="metric"><strong>6.58M+ / 4.37M+</strong><span>DNS SPOF &amp; GDPR privacy</span></div>
+        <div class="metric"><strong>8 HF Repos</strong><span>huggingface.co/sumlator</span></div>
         <div class="metric"><strong>0 Auth</strong><span>MIT SQL · CC BY 4.0 Data</span></div>
       </div>
     </div>
 
+    <section id="hf-mirror">
+      <h2>Direct Hugging Face Hub Mirror (<code>hf://datasets/sumlator/...</code>)</h2>
+      <div class="card">
+        <div class="card-head"><span>Query any of the 20 datasets directly from Hugging Face Hub in DuckDB</span><button type="button" class="copy-btn" data-copy="SELECT cohort_key, ROUND(zero_big4_sovereign_all4_pct, 1) AS zero_big4_pct, ROUND(cf_dns_and_host_spof_pct, 1) AS cf_spof_pct
+FROM read_parquet(&#x27;hf://datasets/sumlator/sumlator-open-web-datasets/data/infra-spof-concentration-6m-2026-12.parquet&#x27;)
+WHERE record_type = &#x27;country_spof&#x27; ORDER BY zero_big4_sovereign_all4_pct DESC LIMIT 10;">Copy hf:// SQL</button></div>
+        <pre><code>SELECT cohort_key, ROUND(zero_big4_sovereign_all4_pct, 1) AS zero_big4_pct, ROUND(cf_dns_and_host_spof_pct, 1) AS cf_spof_pct
+FROM read_parquet(&#x27;hf://datasets/sumlator/sumlator-open-web-datasets/data/infra-spof-concentration-6m-2026-12.parquet&#x27;)
+WHERE record_type = &#x27;country_spof&#x27; ORDER BY zero_big4_sovereign_all4_pct DESC LIMIT 10;</code></pre>
+        <p class="card-note">All 20 datasets are live across <strong>8 public CC BY 4.0 repos</strong> at <a href="https://huggingface.co/sumlator">huggingface.co/sumlator</a> (20-config hub: <a href="https://huggingface.co/datasets/sumlator/sumlator-open-web-datasets">sumlator/sumlator-open-web-datasets</a>).</p>
+      </div>
+    </section>
+
     <section id="recipes">
-      <h2>7 Standalone Reproducible SQL Recipes (<code>queries/</code>)</h2>
+      <h2>8 Standalone Reproducible SQL Recipes (<code>queries/</code>)</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -127,17 +140,17 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td><a href="https://github.com/tqpqpqp/sumlator-duckdb-cookbook/blob/main/queries/01_security_cliff.sql"><code>queries/01_security_cliff.sql</code></a></td><td><span class="pill">#04, #10, #12</span></td><td>Top-1K vs All-Web security header cliff (HSTS, CSP, DMARC, CAA), modern protocol enterprise skew, Top 12 countries by Security Maturity Index</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/01_security_cliff.sql">Copy Run</button></td></tr><tr><td><a href="https://github.com/tqpqpqp/sumlator-duckdb-cookbook/blob/main/queries/02_ranking_divergence.sql"><code>queries/02_ranking_divergence.sql</code></a></td><td><span class="pill">#18, #01</span></td><td>Pairwise Jaccard &amp; Spearman rho across 9 global ranking sources (19.39M apex domains), multi-source consensus distribution, TLD browser-vs-DNS bias</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/02_ranking_divergence.sql">Copy Run</button></td></tr><tr><td><a href="https://github.com/tqpqpqp/sumlator-duckdb-cookbook/blob/main/queries/03_asn_security_posture.sql"><code>queries/03_asn_security_posture.sql</code></a></td><td><span class="pill">#16, #14</span></td><td>Weighted security posture across 6 hosting provider groups (3.43M reachable sites), Top 15 safest major ASNs, Cloud/ASN concentration (CR1/CR3/HHI)</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/03_asn_security_posture.sql">Copy Run</button></td></tr><tr><td><a href="https://github.com/tqpqpqp/sumlator-duckdb-cookbook/blob/main/queries/04_ai_crawler_policy.sql"><code>queries/04_ai_crawler_policy.sql</code></a></td><td><span class="pill">#09, #03</span></td><td>GPTBot / ClaudeBot / CCBot training-vs-search robots.txt blocking across rank tiers &amp; 25 industries, split-policy rates &amp; /llms.txt adoption</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/04_ai_crawler_policy.sql">Copy Run</button></td></tr><tr><td><a href="https://github.com/tqpqpqp/sumlator-duckdb-cookbook/blob/main/queries/05_cve_exposure.sql"><code>queries/05_cve_exposure.sql</code></a></td><td><span class="pill">#05</span></td><td>Aggregate web CVE passive telemetry with explicit high-confidence vs OS-backport advisory noise separation, Top CISA KEV CVEs by EPSS &amp; exposure</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/05_cve_exposure.sql">Copy Run</button></td></tr><tr><td><a href="https://github.com/tqpqpqp/sumlator-duckdb-cookbook/blob/main/queries/06_tech_stack_gravity_and_migrations.sql"><code>queries/06_tech_stack_gravity_and_migrations.sql</code></a></td><td><span class="pill">#17, #13, #08</span></td><td>Highest-lift organic tech pairings (4.26M sites), longitudinal CMS/framework net migrations &amp; retention, best Grade A/A+ stacks</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/06_tech_stack_gravity_and_migrations.sql">Copy Run</button></td></tr><tr><td><a href="https://github.com/tqpqpqp/sumlator-duckdb-cookbook/blob/main/queries/07_dns_tld_and_commercial_signals.sql"><code>queries/07_dns_tld_and_commercial_signals.sql</code></a></td><td><span class="pill">#06, #15, #11, #07, #01+#02</span></td><td>Enterprise-skew DNS/Email/CA providers (6.01M domains), Top-100K elite-density TLDs, Payments/CMP adoption, Brand Ownership cluster precision, live Top-100K join</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/07_dns_tld_and_commercial_signals.sql">Copy Run</button></td></tr>
+            <tr><td><a href="https://github.com/tqpqpqp/sumlator-duckdb-cookbook/blob/main/queries/01_security_cliff.sql"><code>queries/01_security_cliff.sql</code></a></td><td><span class="pill">#04, #10, #12</span></td><td>Top-1K vs All-Web security header cliff (HSTS, CSP, DMARC, CAA), modern protocol enterprise skew, Top 12 countries by Security Maturity Index</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/01_security_cliff.sql">Copy Run</button></td></tr><tr><td><a href="https://github.com/tqpqpqp/sumlator-duckdb-cookbook/blob/main/queries/02_ranking_divergence.sql"><code>queries/02_ranking_divergence.sql</code></a></td><td><span class="pill">#18, #01</span></td><td>Pairwise Jaccard &amp; Spearman rho across 9 global ranking sources (19.39M apex domains), multi-source consensus distribution, TLD browser-vs-DNS bias</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/02_ranking_divergence.sql">Copy Run</button></td></tr><tr><td><a href="https://github.com/tqpqpqp/sumlator-duckdb-cookbook/blob/main/queries/03_asn_security_posture.sql"><code>queries/03_asn_security_posture.sql</code></a></td><td><span class="pill">#16, #14</span></td><td>Weighted security posture across 6 hosting provider groups (3.43M reachable sites), Top 15 safest major ASNs, Cloud/ASN concentration (CR1/CR3/HHI)</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/03_asn_security_posture.sql">Copy Run</button></td></tr><tr><td><a href="https://github.com/tqpqpqp/sumlator-duckdb-cookbook/blob/main/queries/04_ai_crawler_policy.sql"><code>queries/04_ai_crawler_policy.sql</code></a></td><td><span class="pill">#09, #03</span></td><td>GPTBot / ClaudeBot / CCBot training-vs-search robots.txt blocking across rank tiers &amp; 25 industries, split-policy rates &amp; /llms.txt adoption</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/04_ai_crawler_policy.sql">Copy Run</button></td></tr><tr><td><a href="https://github.com/tqpqpqp/sumlator-duckdb-cookbook/blob/main/queries/05_cve_exposure.sql"><code>queries/05_cve_exposure.sql</code></a></td><td><span class="pill">#05</span></td><td>Aggregate web CVE passive telemetry with explicit high-confidence vs OS-backport advisory noise separation, Top CISA KEV CVEs by EPSS &amp; exposure</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/05_cve_exposure.sql">Copy Run</button></td></tr><tr><td><a href="https://github.com/tqpqpqp/sumlator-duckdb-cookbook/blob/main/queries/06_tech_stack_gravity_and_migrations.sql"><code>queries/06_tech_stack_gravity_and_migrations.sql</code></a></td><td><span class="pill">#17, #13, #08</span></td><td>Highest-lift organic tech pairings (4.26M sites), longitudinal CMS/framework net migrations &amp; retention, best Grade A/A+ stacks</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/06_tech_stack_gravity_and_migrations.sql">Copy Run</button></td></tr><tr><td><a href="https://github.com/tqpqpqp/sumlator-duckdb-cookbook/blob/main/queries/07_dns_tld_and_commercial_signals.sql"><code>queries/07_dns_tld_and_commercial_signals.sql</code></a></td><td><span class="pill">#06, #15, #11, #07, #01+#02</span></td><td>Enterprise-skew DNS/Email/CA providers (6.01M domains), Top-100K elite-density TLDs, Payments/CMP adoption, Brand Ownership cluster precision, live Top-100K join</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/07_dns_tld_and_commercial_signals.sql">Copy Run</button></td></tr><tr><td><a href="https://github.com/tqpqpqp/sumlator-duckdb-cookbook/blob/main/queries/08_infra_spof_and_gdpr_privacy.sql"><code>queries/08_infra_spof_and_gdpr_privacy.sql</code></a></td><td><span class="pill">#19, #20 (+ hf://)</span></td><td>4-layer web infra SPOF &amp; Big-4 dependency (6.58M DNS), DORA Zero-Big-4 sovereignty, GDPR Cookie CMP &amp; privacy-first analytics (4.37M), programmatic SSP density via Hugging Face hf://</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/08_infra_spof_and_gdpr_privacy.sql">Copy Run</button></td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
     <section id="oneliners">
-      <h2>18 Live Copy-Paste DuckDB <code>httpfs</code> 1-Liners</h2>
+      <h2>20 Live Copy-Paste DuckDB <code>httpfs</code> 1-Liners</h2>
       <div class="filter-bar">
-        <input id="q-filter" class="filter-input" type="search" placeholder="Filter SQL recipes (e.g. cve, asn, gptbot, hsts, klaviyo, tld)..." aria-label="Filter DuckDB SQL queries">
-        <span id="q-count" class="filter-count">Showing 18 of 18 queries</span>
+        <input id="q-filter" class="filter-input" type="search" placeholder="Filter SQL recipes (e.g. spof, gdpr, cmp, cve, asn, gptbot, hsts, klaviyo)..." aria-label="Filter DuckDB SQL queries">
+        <span id="q-count" class="filter-count">Showing 20 of 20 queries</span>
       </div>
       <div class="grid" id="q-grid">
         <article class="card" data-search="1 top 100k global rankings (8-source rrf consensus) select global_rank, domain, primary_country, crux_rank, tranco_rank, round(pagerank, 2) as pr
@@ -248,7 +261,19 @@ where record_type=&#x27;pairwise_divergence&#x27; and tier=&#x27;top_100k&#x27; 
 FROM read_parquet(&#x27;https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/multisource-web-ranking-divergence-19m-2026-12.parquet&#x27;)
 WHERE record_type=&#x27;pairwise_divergence&#x27; AND tier=&#x27;top_100k&#x27; ORDER BY jaccard_pct DESC LIMIT 5;">Copy SQL</button></div><pre><code>SELECT source_a, source_b, intersection_count, ROUND(jaccard_pct,1) AS jaccard_pct, ROUND(spearman_rho,3) AS rho
 FROM read_parquet(&#x27;https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/multisource-web-ranking-divergence-19m-2026-12.parquet&#x27;)
-WHERE record_type=&#x27;pairwise_divergence&#x27; AND tier=&#x27;top_100k&#x27; ORDER BY jaccard_pct DESC LIMIT 5;</code></pre><p class="card-note">Highest pairwise Top-100K agreement: <code>Majestic &lt;-&gt; Open PageRank</code> (<code>49.7%</code> Jaccard, <code>rho 0.688</code>), <code>Tranco &lt;-&gt; Host.io</code> (<code>39.6%</code> Jaccard, <code>rho 0.746</code>), <code>CF Radar &lt;-&gt; Tranco</code> (<code>36.2%</code> Jaccard, <code>rho 0.518</code>).</p></article>
+WHERE record_type=&#x27;pairwise_divergence&#x27; AND tier=&#x27;top_100k&#x27; ORDER BY jaccard_pct DESC LIMIT 5;</code></pre><p class="card-note">Highest pairwise Top-100K agreement: <code>Majestic &lt;-&gt; Open PageRank</code> (<code>49.7%</code> Jaccard, <code>rho 0.688</code>), <code>Tranco &lt;-&gt; Host.io</code> (<code>39.6%</code> Jaccard, <code>rho 0.746</code>), <code>CF Radar &lt;-&gt; Tranco</code> (<code>36.2%</code> Jaccard, <code>rho 0.518</code>).</p></article><article class="card" data-search="19 global 4-layer web infrastructure spof &amp; vendor concentration (`6.58m` domains) select cohort_key as industry, total_dns_domains, round(mean_4layer_hhi, 0) as mean_hhi, round(cf_dns_and_host_spof_pct, 1) as cf_spof_pct, round(big4_any_layer_all4_pct, 1) as big4_pct
+from read_parquet(&#x27;https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/infra-spof-concentration-6m-2026-12.parquet&#x27;)
+where record_type = &#x27;industry_spof&#x27; order by cf_dns_and_host_spof_pct desc limit 5; highest cloudflare dns+host dual-layer spof industries: `gaming (76.4%, 94.8% big-4)`, `sports (71.1%)`, `daily-news (61.9%)`, `saas-b2b (60.6%, all 4 layers &gt; 2,500 hhi)`."><div class="card-head"><span>19. Global 4-Layer Web Infrastructure SPOF &amp; Vendor Concentration (<code>6.58M</code> Domains)</span><button type="button" class="copy-btn" data-copy="SELECT cohort_key AS industry, total_dns_domains, ROUND(mean_4layer_hhi, 0) AS mean_hhi, ROUND(cf_dns_and_host_spof_pct, 1) AS cf_spof_pct, ROUND(big4_any_layer_all4_pct, 1) AS big4_pct
+FROM read_parquet(&#x27;https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/infra-spof-concentration-6m-2026-12.parquet&#x27;)
+WHERE record_type = &#x27;industry_spof&#x27; ORDER BY cf_dns_and_host_spof_pct DESC LIMIT 5;">Copy SQL</button></div><pre><code>SELECT cohort_key AS industry, total_dns_domains, ROUND(mean_4layer_hhi, 0) AS mean_hhi, ROUND(cf_dns_and_host_spof_pct, 1) AS cf_spof_pct, ROUND(big4_any_layer_all4_pct, 1) AS big4_pct
+FROM read_parquet(&#x27;https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/infra-spof-concentration-6m-2026-12.parquet&#x27;)
+WHERE record_type = &#x27;industry_spof&#x27; ORDER BY cf_dns_and_host_spof_pct DESC LIMIT 5;</code></pre><p class="card-note">Highest Cloudflare DNS+Host dual-layer SPOF industries: <code>gaming (76.4%, 94.8% Big-4)</code>, <code>sports (71.1%)</code>, <code>daily-news (61.9%)</code>, <code>saas-b2b (60.6%, all 4 layers &gt; 2,500 HHI)</code>.</p></article><article class="card" data-search="20 global gdpr cookie cmp, privacy analytics &amp; ad-tech density (`4.37m` sites) select cohort_key as country, jurisdiction_group, round(any_cmp_pct, 2) as cmp_pct, top_cmp_vendor, round(privacy_first_analytics_pct, 2) as priv_pct
+from read_parquet(&#x27;https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/gdpr-cmp-analytics-adtech-density-4m-2026-12.parquet&#x27;)
+where record_type = &#x27;country_privacy_index&#x27; order by any_cmp_pct desc limit 5; top cookie cmp adoption nations: `it italy (32.08%, iubenda)`, `dk denmark (22.09%, cookiebot)`, `es spain (17.87%)`, `se sweden (16.97%)`, `de germany (16.90%, 10.16% privacy-first analytics)`."><div class="card-head"><span>20. Global GDPR Cookie CMP, Privacy Analytics &amp; Ad-Tech Density (<code>4.37M</code> Sites)</span><button type="button" class="copy-btn" data-copy="SELECT cohort_key AS country, jurisdiction_group, ROUND(any_cmp_pct, 2) AS cmp_pct, top_cmp_vendor, ROUND(privacy_first_analytics_pct, 2) AS priv_pct
+FROM read_parquet(&#x27;https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/gdpr-cmp-analytics-adtech-density-4m-2026-12.parquet&#x27;)
+WHERE record_type = &#x27;country_privacy_index&#x27; ORDER BY any_cmp_pct DESC LIMIT 5;">Copy SQL</button></div><pre><code>SELECT cohort_key AS country, jurisdiction_group, ROUND(any_cmp_pct, 2) AS cmp_pct, top_cmp_vendor, ROUND(privacy_first_analytics_pct, 2) AS priv_pct
+FROM read_parquet(&#x27;https://raw.githubusercontent.com/tqpqpqp/sumlator-open-datasets/main/2026-12/gdpr-cmp-analytics-adtech-density-4m-2026-12.parquet&#x27;)
+WHERE record_type = &#x27;country_privacy_index&#x27; ORDER BY any_cmp_pct DESC LIMIT 5;</code></pre><p class="card-note">Top Cookie CMP adoption nations: <code>IT Italy (32.08%, Iubenda)</code>, <code>DK Denmark (22.09%, Cookiebot)</code>, <code>ES Spain (17.87%)</code>, <code>SE Sweden (16.97%)</code>, <code>DE Germany (16.90%, 10.16% privacy-first analytics)</code>.</p></article>
       </div>
     </section>
 
@@ -256,18 +281,19 @@ WHERE record_type=&#x27;pairwise_divergence&#x27; AND tier=&#x27;top_100k&#x27; 
       <h2>Sumlator Open-Source Portals &amp; Live Tools</h2>
       <div class="links-grid">
         <div>
-          <strong>All 6 Sumlator GitHub Pages Portals</strong>
+          <strong>All 6 Sumlator GitHub Pages Portals (6/6)</strong>
           <ul>
-            <li><a href="https://tqpqpqp.github.io/sumlator-open-datasets/">Open Datasets Portal</a> (<a href="https://github.com/tqpqpqp/sumlator-open-datasets">GitHub</a>) — Upstream CC BY 4.0 Parquet/CSV &amp; SHA-256 releases</li>
-            <li><a href="https://tqpqpqp.github.io/sumlator-mcp/">Official MCP Server Portal</a> (<a href="https://github.com/tqpqpqp/sumlator-mcp">GitHub</a>) — 20 zero-auth MCP tools (Official MCP Registry + GHCR)</li>
+            <li><a href="https://tqpqpqp.github.io/sumlator-open-datasets/">Open Datasets Portal</a> (<a href="https://github.com/tqpqpqp/sumlator-open-datasets">GitHub</a>) — Upstream 20 CC BY 4.0 Parquet/CSV &amp; SHA-256 releases</li>
+            <li><a href="https://tqpqpqp.github.io/sumlator-mcp/">Official MCP Server Portal</a> (<a href="https://github.com/tqpqpqp/sumlator-mcp">GitHub</a>) — 20 zero-auth MCP tools (Official MCP Registry v1.7.1 + GHCR)</li>
             <li><a href="https://tqpqpqp.github.io/sumlator-cli/">Sumlator CLI Portal</a> (<a href="https://github.com/tqpqpqp/sumlator-cli">GitHub</a>) — Zero-dependency Node 18+ &amp; GHCR CLI</li>
             <li><a href="https://tqpqpqp.github.io/sumlator-security-audit/">GitHub Action Portal</a> (<a href="https://github.com/tqpqpqp/sumlator-security-audit">GitHub</a>) — CI/CD HTTP security, TLS, SPF &amp; DMARC gate</li>
             <li><a href="https://tqpqpqp.github.io/sumlator-sheets/">Google Sheets Portal</a> (<a href="https://github.com/tqpqpqp/sumlator-sheets">GitHub</a>) — Free Apps Script domain intelligence formulas</li>
           </ul>
         </div>
         <div>
-          <strong>Live Sumlator Platform</strong>
+          <strong>Live Sumlator Platform &amp; Mirrors</strong>
           <ul>
+            <li><a href="https://huggingface.co/sumlator">Hugging Face Hub Organization (8 Public CC BY 4.0 Repos)</a></li>
             <li><a href="https://sumlator.com/datasets">Open Datasets &amp; Methodology (sumlator.com/datasets)</a></li>
             <li><a href="https://sumlator.com/explorer">Raw HTML, Header &amp; Tech Search (sumlator.com/explorer)</a></li>
             <li><a href="https://sumlator.com/reports">SHA-256 Verified Empirical Studies (sumlator.com/reports)</a></li>
