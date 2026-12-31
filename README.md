@@ -16,7 +16,7 @@ Reproducible **DuckDB `httpfs`** SQL recipes and copy-paste 1-liners querying al
 - **API & Zero-Auth MCP Server Docs:** https://sumlator.com/developers
 - **Upstream Parquet & CSV Repository:** https://github.com/tqpqpqp/sumlator-open-datasets
 - **Hugging Face Hub (`hf://` Direct DuckDB Mirror):** https://huggingface.co/sumlator · https://huggingface.co/datasets/sumlator/sumlator-open-web-datasets
-- **Kaggle Open Datasets Mirror (`20` CC BY 4.0 Parquet Sets):** https://www.kaggle.com/datasets/sumlator/sumlator-open-web-datasets-2026-12
+- **Kaggle Open Datasets Mirror (`8` Public Repos · `20` CC BY 4.0 Parquet Sets):** https://www.kaggle.com/datasets/sumlator/sumlator-open-web-datasets-2026-12
 
 ---
 
@@ -255,8 +255,8 @@ WHERE record_type = 'country_privacy_index' ORDER BY any_cmp_pct DESC LIMIT 5;
 | Repository | Description |
 |---|---|
 | [`tqpqpqp/sumlator-open-datasets`](https://github.com/tqpqpqp/sumlator-open-datasets) | Upstream CC BY 4.0 Parquet (ZSTD) & CSV releases + SHA-256 checksums + 16 SVG charts |
-| [`tqpqpqp/sumlator-mcp`](https://github.com/tqpqpqp/sumlator-mcp) | Official zero-auth remote MCP Server (20 read-only tools for Claude, Cursor, Windsurf, VS Code) |
-| [`tqpqpqp/sumlator-cli`](https://github.com/tqpqpqp/sumlator-cli) | Zero-dependency Node.js CLI for raw web stack search, reverse lookup & security audits |
+| [`tqpqpqp/sumlator-mcp`](https://github.com/tqpqpqp/sumlator-mcp) | Official zero-auth MCP Server `v2.0.0` (20 tools — Official MCP Registry Triple Distribution: Remote + npm + GHCR) |
+| [`tqpqpqp/sumlator-cli`](https://github.com/tqpqpqp/sumlator-cli) | Zero-dependency v2.0.0 CLI (`npm`, [Homebrew](https://github.com/tqpqpqp/homebrew-tap), [Scoop](https://github.com/tqpqpqp/scoop-bucket), GHCR) for web stack search, backlinks, CVEs & audits |
 | [`tqpqpqp/sumlator-security-audit`](https://github.com/tqpqpqp/sumlator-security-audit) | Zero-dependency GitHub Action for HTTP security header, SSL/TLS, SPF/DMARC & `/llms.txt` gates |
 | [`tqpqpqp/sumlator-sheets`](https://github.com/tqpqpqp/sumlator-sheets) | Free Google Sheets Apps Script formulas (`=SUMLATOR_RANK`, `=SUMLATOR_TECH`, `=SUMLATOR_SECURITY`) |
 
