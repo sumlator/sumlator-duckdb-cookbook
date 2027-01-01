@@ -58,6 +58,18 @@ Every `.sql` file below was executed live over HTTPS via DuckDB `httpfs` and ver
 | [`queries/06_tech_stack_gravity_and_migrations.sql`](queries/06_tech_stack_gravity_and_migrations.sql) | `#17`, `#13`, `#08` | Highest-lift organic tech pairings (`4.26M` sites), longitudinal CMS/framework net migrations & retention, best Grade A/A+ stacks |
 | [`queries/07_dns_tld_and_commercial_signals.sql`](queries/07_dns_tld_and_commercial_signals.sql) | `#06`, `#15`, `#11`, `#07`, `#01`+`#02` | Enterprise-skew DNS/Email/CA providers (`6.01M` domains), Top-100K elite-density TLDs, Payments/CMP adoption, Brand Ownership cluster precision, live Top-100K join |
 | [`queries/08_infra_spof_and_gdpr_privacy.sql`](queries/08_infra_spof_and_gdpr_privacy.sql) | `#19`, `#20` (+ `hf://`) | 4-layer web infra SPOF & Big-4 dependency (`6.58M` DNS), DORA Zero-Big-4 sovereignty, GDPR Cookie CMP & privacy-first analytics (`4.37M`), programmatic SSP density via `hf://` |
+| [`queries/b2b_technographics_leads.sql`](queries/b2b_technographics_leads.sql) | Live `/api/v1/explore` + `#01`/`#02` + `countries-238-summary` | Live B2B technographics prospecting (`tech:shopify country:DE`, `tech:stripe country:DE`, `tech:elementor country:FR`), EU/US Top-50K security-gap outbound leads, 238-market sizing |
+| [`queries/wave9_ai_dns_saas_snapshots.sql`](queries/wave9_ai_dns_saas_snapshots.sql) | Live Wave 9 Dataset APIs (`4` CSV feeds) | Live `<1ms` RAM snapshots: `ai-economy-index` (`3.45M+` audited sites), `dns-tech-share`, `spf-senders-share`, and `txt-saas-share` (DNS TXT verified B2B SaaS adoption) |
+
+---
+
+## B2B Technographics & Automation Workflows (`workflows/`, `templates/`)
+
+Turn live Sumlator technographics (`sumlator.com`) directly into CRM, spreadsheet, and workflow automation pipelines — **zero auth required to start** (optional free `X-API-Key` at https://sumlator.com/developers#api-keys):
+
+- **n8n Workflow JSON (Ready to Import):** [`workflows/n8n-b2b-technographics-enrichment.json`](workflows/n8n-b2b-technographics-enrichment.json) — discovers target accounts via `GET /api/v1/explore` (e.g. `tech:shopify country:DE`), splits matched domains, enriches full profile/RDAP/security/backlinks via `GET /api/v1/domain/{domain}` with rate-limit-friendly batching & retry, and outputs clean CRM-ready rows.
+- **Clay HTTP API Enrichment Guide:** [`templates/clay-sumlator-enrichment.md`](templates/clay-sumlator-enrichment.md) — exact Clay column JSON dot-paths for `/api/v1/domain/{{Domain}}`, `/api/v1/explore`, `POST /api/v1/bulk` (up to `2,000` domains/request), and live security/AI-readiness probes.
+- **Google Sheets Formulas (`=SUMLATOR_EXPLORE`, `=SUMLATOR_BULK`):** https://github.com/sumlator/sumlator-sheets
 
 ---
 
