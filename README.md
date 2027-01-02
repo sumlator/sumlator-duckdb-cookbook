@@ -44,6 +44,19 @@ WHERE record_type = 'country_spof' ORDER BY zero_big4_sovereign_all4_pct DESC LI
 
 ---
 
+## Interactive Python + DuckDB Notebooks (Google Colab & Kaggle Ready)
+
+Prefer visual charts & pandas tables alongside DuckDB SQL? Launch any of our **4 pre-executed Jupyter notebooks** directly in **Google Colab** (streams live Hugging Face ZSTD Parquet via DuckDB `httpfs`, zero downloads) or run on **Kaggle** with attached `sumlator/*` datasets:
+
+| Notebook | Coverage & Real Findings | Launch |
+|---|---|---|
+| **AI Economy & `/llms.txt` Adoption (`3.45M+` Sites)** | `Top 1K` blocks `GPTBot` at `30.75%` vs `10.21%` all-web (`3.0×` cliff); `D2C` leads `/llms.txt` (`72.33%`) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumlator/sumlator-open-datasets/blob/main/notebooks/01_ai_economy_llms_txt_adoption_3m.ipynb) · [Notebook](https://github.com/sumlator/sumlator-open-datasets/blob/main/notebooks/01_ai_economy_llms_txt_adoption_3m.ipynb) · [Kaggle Dataset](https://www.kaggle.com/datasets/sumlator/ai-economy-index-3m) |
+| **Email & DNS Centralization (`7.71M` Domains)** | `Cloudflare 23.20%` DNS, `M365 40.97%` Top-10K DNS, `Google Workspace 24.10%` Top-10K SPF, `Amazon SES 8.49×` skew | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumlator/sumlator-open-datasets/blob/main/notebooks/02_email_dns_infrastructure_centralization_7m.ipynb) · [Notebook](https://github.com/sumlator/sumlator-open-datasets/blob/main/notebooks/02_email_dns_infrastructure_centralization_7m.ipynb) · [Kaggle Dataset](https://www.kaggle.com/datasets/sumlator/spf-email-senders-share-7m) |
+| **Web CVE & Hosting ASN Security (`500` ASNs)** | `73.59%` passive CVE OS-backport noise vs `26.41%` high-confidence; `Managed-Platform` (`40.75`) & `AS29222 Infomaniak` (`56.08`) lead | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumlator/sumlator-open-datasets/blob/main/notebooks/03_web_cve_hosting_asn_security_posture.ipynb) · [Notebook](https://github.com/sumlator/sumlator-open-datasets/blob/main/notebooks/03_web_cve_hosting_asn_security_posture.ipynb) · [Kaggle Dataset](https://www.kaggle.com/datasets/sumlator/hosting-asn-security-posture-6m) |
+| **B2B SaaS via DNS TXT Records (`7.71M` Domains)** | `218` SaaS tools (`5.89M` proofs); `Anthropic 17.05%` Top-10K; `Docker 133.7×` & `Fastly 121.4×` enterprise skew | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumlator/sumlator-open-datasets/blob/main/notebooks/04_b2b_saas_dns_txt_verification_share_7m.ipynb) · [Notebook](https://github.com/sumlator/sumlator-open-datasets/blob/main/notebooks/04_b2b_saas_dns_txt_verification_share_7m.ipynb) · [Kaggle Dataset](https://www.kaggle.com/datasets/sumlator/dns-txt-saas-verification-share-7m) |
+
+---
+
 ## Standalone Reproducible SQL Recipes (`queries/`)
 
 Every `.sql` file below was executed live over HTTPS via DuckDB `httpfs` and verified non-empty (`0` failures):
