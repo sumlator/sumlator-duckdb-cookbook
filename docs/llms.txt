@@ -1,29 +1,28 @@
-# Sumlator DuckDB SQL Cookbook (v2026.12 — 20/20 Live Parquet Datasets)
+# Sumlator DuckDB SQL Cookbook (44 CC BY 4.0 Datasets · 15 Notebooks)
 
-> Reproducible DuckDB `httpfs` & Hugging Face `hf://` SQL cookbook with 10 standalone `.sql` recipes (37 live-verified queries across 20 CC BY 4.0 Parquet datasets + 4 live Wave 9 CSV snapshot APIs + live `/api/v1/explore`), plus ready-to-import n8n & Clay B2B technographics workflows.
+> **Global Website Rankings & Live Web Stack Search.** Zero-download DuckDB `httpfs` SQL cookbook across all 44 Sumlator CC BY 4.0 Parquet datasets (`211,110` rows · `827` columns · `46` charts) covering 19.5M+ multi-source website rankings (9 sources, 238 countries), 9.0M+ deep-crawled sites, and 50,000+ tracked technologies.
 
-## Links
-- Interactive Portal (20 SQL Cards): https://sumlator.github.io/sumlator-duckdb-cookbook/
-- GitHub Repository: https://github.com/sumlator/sumlator-duckdb-cookbook
-- Upstream Parquet Release: https://github.com/sumlator/sumlator-open-datasets
+## Official Links
+- Interactive DuckDB SQL Recipe Builder: https://sumlator.github.io/sumlator-duckdb-cookbook/
+- Machine-Readable 44-Dataset Manifest (`CATALOG.json`): https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2027-01/CATALOG.json
+- Schema Dictionary (`DATA_DICTIONARY.md`): https://github.com/sumlator/sumlator-open-datasets/blob/main/2027-01/DATA_DICTIONARY.md
+- GitHub Repository (MIT): https://github.com/sumlator/sumlator-duckdb-cookbook
+- Hugging Face Hub (32 Public Dataset Repos + 6 Live Spaces): https://huggingface.co/sumlator
+- HF Space #6 (Tech Stack vs Tech Stack Live Benchmark): https://huggingface.co/spaces/sumlator/tech-stack-vs-tech-stack-benchmark
+- Root Ecosystem Portal: https://sumlator.github.io/
 
-## Canonical Platform & Discovery
-- Primary Machine Guide: https://sumlator.com/llms.txt
-- OpenAPI 3.1 Spec: https://sumlator.com/api/v1/openapi.json
-- ARD 1.0 AI Catalog: https://sumlator.com/.well-known/ai-catalog.json
-- MCP Server Card: https://sumlator.com/.well-known/mcp/server-card.json
-- Official MCP Registry (`v2.1.0`): https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sumlator%2Fsumlator-mcp/versions/latest
-- n8n B2B Technographics Workflow JSON: https://github.com/sumlator/sumlator-duckdb-cookbook/blob/main/workflows/n8n-b2b-technographics-enrichment.json
-- Clay HTTP Enrichment Guide: https://github.com/sumlator/sumlator-duckdb-cookbook/blob/main/templates/clay-sumlator-enrichment.md
-- Live Raw Web Search Explorer: https://sumlator.com/explorer
-- Open Datasets Portal (20 CC BY 4.0 Parquet Sets): https://sumlator.com/datasets
-- Hugging Face Hub (8 Public CC BY 4.0 Repos): https://huggingface.co/sumlator
-- Kaggle Mirror (8 Public CC BY 4.0 Repos): https://www.kaggle.com/datasets/sumlator/sumlator-open-web-datasets-2026-12
+## Quick DuckDB One-Liner (Wave 14)
+```bash
+duckdb -c "SELECT tool_name, sites, share_pct, tier_vs_all_skew_x FROM read_parquet('https://huggingface.co/datasets/sumlator/marketing-crm-and-live-chat-stack-9m/resolve/main/data/marketing-crm-and-live-chat-stack-9m.parquet') WHERE record_type='rank_tier' AND cohort_key='all' ORDER BY sites DESC LIMIT 12;"
+```
 
-## All 6 Sumlator GitHub Pages Portals
-- https://sumlator.github.io/sumlator-mcp/
-- https://sumlator.github.io/sumlator-cli/
-- https://sumlator.github.io/sumlator-security-audit/
-- https://sumlator.github.io/sumlator-sheets/
-- https://sumlator.github.io/sumlator-duckdb-cookbook/
-- https://sumlator.github.io/sumlator-open-datasets/
+## Python SDK Pairing (`pip install sumlator`)
+```python
+from sumlator import SumlatorClient
+client = SumlatorClient()
+print(client.explore(tech="Next.js", limit=25)["total"])
+```
+
+## Open Data & Citations
+- Evergreen CERN Zenodo Concept DOI: https://doi.org/10.5281/zenodo.25889301
+- Latest v2027.01.3 Release DOI (44 Datasets · 15 Notebooks · 8 Charts): https://doi.org/10.5281/zenodo.25893663
