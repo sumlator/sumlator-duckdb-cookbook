@@ -1,345 +1,468 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sumlator DuckDB Cookbook — 20 Live httpfs &amp; Hugging Face hf:// Parquet SQL Recipes</title>
-  <meta name="description" content="Zero-download DuckDB httpfs &amp; Hugging Face hf:// SQL cookbook: 8 standalone .sql recipes (28 queries) and 20 live 1-liners querying all 20 CC BY 4.0 Sumlator Parquet datasets.">
-  <link rel="canonical" href="https://sumlator.github.io/sumlator-duckdb-cookbook/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Sumlator DuckDB Cookbook — 20 Live httpfs &amp; hf:// Parquet SQL Recipes">
-  <meta property="og:description" content="Query all 20 CC BY 4.0 web infrastructure, security, CVE, AI crawler, SPOF, GDPR, and 19.39M ranking Parquet datasets live over HTTPS or hf:// with DuckDB. Zero downloads, zero auth.">
-  <meta property="og:url" content="https://sumlator.github.io/sumlator-duckdb-cookbook/">
-  <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Sumlator DuckDB SQL Cookbook \u2014 20 Live httpfs & hf:// Parquet Queries", "url": "https://sumlator.github.io/sumlator-duckdb-cookbook/", "description": "Reproducible DuckDB httpfs and Hugging Face hf:// SQL recipes: 8 standalone .sql files (28 queries) and 20 live 1-liners querying all 20 CC BY 4.0 Sumlator Parquet web-intel datasets."}, {"@type": "SoftwareSourceCode", "name": "Sumlator DuckDB Cookbook (sumlator-duckdb-cookbook)", "codeRepository": "https://github.com/sumlator/sumlator-duckdb-cookbook", "programmingLanguage": "SQL", "runtimePlatform": "DuckDB", "license": "https://opensource.org/licenses/MIT", "version": "v2026.12", "author": {"@type": "Organization", "name": "Sumlator", "url": "https://sumlator.com"}}]}</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sumlator DuckDB SQL Cookbook — Interactive Query Builder for 44 CC BY 4.0 Datasets</title>
+  <meta name="description" content="Interactive DuckDB SQL recipe builder across all 44 Sumlator CC BY 4.0 Parquet datasets (211,110 rows, 827 columns), 15 public Kaggle/Colab notebooks &amp; Python SumlatorClient SDK — archived at CERN Zenodo Concept DOI 10.5281/zenodo.25889301." />
+  <link rel="canonical" href="https://sumlator.github.io/sumlator-duckdb-cookbook/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sumlator DuckDB SQL Cookbook — 44 CC BY 4.0 Datasets &amp; 15 Notebooks" />
+  <meta property="og:description" content="Global Website Rankings &amp; Live Web Stack Search. Query all 44 CC BY 4.0 Parquet datasets directly from Hugging Face via DuckDB httpfs with zero download." />
+  <meta property="og:url" content="https://sumlator.github.io/sumlator-duckdb-cookbook/" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Sumlator DuckDB SQL Cookbook (44 CC BY 4.0 Datasets)","url":"https://sumlator.github.io/sumlator-duckdb-cookbook/","description":"Interactive DuckDB SQL recipe builder across all 44 Sumlator CC BY 4.0 Parquet datasets and 15 public Kaggle/Colab notebooks.","isPartOf":{"@type":"WebSite","name":"Sumlator Open Source Portal","url":"https://sumlator.github.io/"}},{"@type":"SoftwareSourceCode","name":"sumlator-duckdb-cookbook","codeRepository":"https://github.com/sumlator/sumlator-duckdb-cookbook","programmingLanguage":"SQL","license":"https://opensource.org/licenses/MIT","url":"https://sumlator.github.io/sumlator-duckdb-cookbook/","author":{"@type":"Organization","name":"Sumlator","url":"https://sumlator.com"}}]}</script>
   <style>
     :root {
       --bg: #09090b;
-      --panel: #111114;
+      --surface: #111114;
+      --surface-alt: #18181b;
       --border: #27272a;
       --border-strong: #3f3f46;
       --fg: #fafafa;
       --muted: #a1a1aa;
-      --code-bg: #18181b;
+      --ok-bg: rgba(16, 185, 129, 0.14);
+      --ok-fg: #34d399;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-fg: #fbbf24;
+      --radius: 9px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #ffffff;
-        --panel: #fafafa;
-        --border: #e4e4e7;
-        --border-strong: #d4d4d8;
-        --fg: #09090b;
-        --muted: #52525b;
-        --code-bg: #f4f4f5;
-      }
+    html[data-theme="light"] {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-alt: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --fg: #09090b;
+      --muted: #52525b;
+      --ok-bg: rgba(5, 150, 105, 0.12);
+      --ok-fg: #047857;
+      --warn-bg: rgba(217, 119, 6, 0.12);
+      --warn-fg: #b45309;
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
-    a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
     a:hover { text-decoration-color: var(--fg); }
-    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
-    .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 20px 64px; }
-    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
-    .brand { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
-    .badge, .pill { font-size: 11px; padding: 2px 7px; border: 1px solid var(--border-strong); border-radius: 4px; color: var(--muted); white-space: nowrap; }
-    .badge { text-transform: uppercase; letter-spacing: 0.04em; }
-    nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; }
+    code, pre { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 20px 18px 56px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; font-size: 15px; text-decoration: none; }
+    .brand-mark { width: 28px; height: 28px; border-radius: 7px; background: var(--fg); color: var(--bg); font-family: var(--mono); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+    .badge { font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--muted); background: var(--surface-alt); }
+    .badge-ok { color: var(--ok-fg); background: var(--ok-bg); border-color: transparent; font-weight: 600; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; font-size: 12.5px; }
     nav a { text-decoration: none; color: var(--muted); }
     nav a:hover { color: var(--fg); }
-    .hero { padding: 30px 0 24px; border-bottom: 1px solid var(--border); }
-    h1 { font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -0.025em; margin: 0 0 10px; line-height: 1.15; }
-    .lead { margin: 0 0 16px; max-width: 880px; color: var(--muted); font-size: 15px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 5px; font-size: 13px; font-weight: 500; text-decoration: none; border: 1px solid var(--border-strong); background: var(--panel); color: var(--fg); cursor: pointer; }
+    .icon-btn { background: var(--surface); color: var(--fg); border: 1px solid var(--border-strong); border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+    .hero { padding: 26px 0 22px; border-bottom: 1px solid var(--border); }
+    .eyebrow { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+    h1 { margin: 0 0 10px; font-size: clamp(23px, 3vw, 34px); font-weight: 650; letter-spacing: -0.025em; line-height: 1.16; }
+    .lead { margin: 0 0 16px; max-width: 920px; color: var(--muted); font-size: 14.5px; }
+    .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 6px; font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid var(--border-strong); background: var(--surface); color: var(--fg); cursor: pointer; }
     .btn-primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
     .btn:hover { opacity: 0.88; }
-    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 18px; }
-    .metric { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; }
-    .metric strong { display: block; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
+    .metric { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+    .metric strong { display: block; font-size: 16.5px; font-weight: 650; font-family: var(--mono); }
     .metric span { font-size: 12px; color: var(--muted); }
-    section { padding: 28px 0; border-bottom: 1px solid var(--border); }
-    h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 14px; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 10px 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: var(--panel); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
-    tr:last-child td { border-bottom: 0; }
-    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .filter-input { width: 100%; max-width: 380px; padding: 7px 11px; border-radius: 5px; border: 1px solid var(--border-strong); background: var(--panel); color: var(--fg); font-size: 13px; }
-    .filter-count { font-size: 12px; color: var(--muted); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 12px; }
-    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
-    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 600; }
-    .card-note { margin: 0; font-size: 12px; color: var(--muted); }
-    pre { margin: 0; padding: 10px 12px; background: var(--code-bg); border-radius: 4px; overflow-x: auto; font-size: 11.5px; line-height: 1.48; }
-    .copy-btn { font-size: 12px; padding: 4px 9px; border-radius: 4px; border: 1px solid var(--border-strong); background: var(--code-bg); color: var(--fg); cursor: pointer; white-space: nowrap; }
+    section { padding: 24px 0; border-bottom: 1px solid var(--border); }
+    .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    h2 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -0.015em; }
+    .sec-sub { font-size: 12.5px; color: var(--muted); }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 650; font-size: 14px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    input[type="text"], select { width: 100%; background: var(--surface-alt); color: var(--fg); border: 1px solid var(--border-strong); border-radius: 6px; padding: 8px 10px; font-family: var(--mono); font-size: 12.5px; }
+    pre { margin: 0; padding: 12px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 7px; overflow: auto; font-size: 12px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+    .copy-btn { background: var(--surface-alt); color: var(--fg); border: 1px solid var(--border-strong); border-radius: 5px; padding: 4px 10px; font-size: 11.5px; font-family: var(--mono); cursor: pointer; }
     .copy-btn:hover { border-color: var(--fg); }
-    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; font-size: 13px; }
-    .links-grid ul { margin: 6px 0 0; padding-left: 18px; }
-    .links-grid li { margin-bottom: 5px; color: var(--muted); }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; }
+    .meta-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; }
+    .meta-label { font-size: 10.5px; text-transform: uppercase; color: var(--muted); }
+    .meta-val { font-family: var(--mono); font-size: 13px; font-weight: 650; margin-top: 2px; word-break: break-all; }
+    .links-row { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; font-weight: 600; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 8px 11px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface); font-size: 11px; text-transform: uppercase; color: var(--muted); }
+    tr:last-child td { border-bottom: 0; }
     footer { padding-top: 20px; font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 12px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="https://sumlator.com/datasets">Sumlator DuckDB Cookbook <span class="badge">v2026.12 · 20/20 Datasets · MIT + CC BY 4.0</span></a>
+      <a class="brand" href="https://sumlator.github.io/">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Sumlator DuckDB SQL Cookbook</span>
+        <span class="badge badge-ok">44 Datasets · 15 Notebooks</span>
+      </a>
       <nav aria-label="Primary links">
-        <a href="https://sumlator.com/datasets">Datasets</a>
-        <a href="https://sumlator.com/explorer">Raw Search</a>
-        <a href="https://huggingface.co/sumlator">Hugging Face Hub</a>
-        <a href="https://sumlator.github.io/sumlator-open-datasets/">Datasets Portal</a>
-        <a href="https://github.com/sumlator/sumlator-duckdb-cookbook">GitHub Repo</a>
+        <a href="https://sumlator.github.io/sumlator-open-datasets/">Open Datasets Hub</a>
+        <a href="https://github.com/sumlator/sumlator-duckdb-cookbook" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        <a href="https://huggingface.co/sumlator" target="_blank" rel="noopener">HF Hub (32 Repos) ↗</a>
+        <a href="https://huggingface.co/spaces/sumlator/tech-stack-vs-tech-stack-benchmark" target="_blank" rel="noopener">HF Space #6 ↗</a>
+        <a href="https://sumlator.github.io/">All Portals</a>
+        <a href="./llms.txt">llms.txt</a>
+        <button id="theme-toggle" class="icon-btn" type="button">Light</button>
       </nav>
     </header>
 
     <div class="hero">
-      <h1>Reproducible DuckDB <code>httpfs</code> &amp; <code>hf://</code> SQL Cookbook (20 Live Parquet Datasets)</h1>
-      <p class="lead">Query all <strong>20 live CC BY 4.0 Parquet datasets</strong> published by <a href="https://sumlator.com/datasets">Sumlator</a> directly over HTTPS from GitHub or our <a href="https://huggingface.co/datasets/sumlator/sumlator-open-web-datasets">Hugging Face Hub mirror (<code>hf://</code>)</a> — zero local downloads, zero API keys, zero login.</p>
+      <div class="eyebrow">GLOBAL WEBSITE RANKINGS &amp; LIVE WEB STACK SEARCH · ZERO-DOWNLOAD DUCKDB HTTPFS</div>
+      <h1>Interactive DuckDB SQL Recipe Builder (44 CC BY 4.0 Datasets)</h1>
+      <p class="lead">Query all <strong>44 CC BY 4.0 Parquet datasets</strong> (<strong>211,110 rows</strong> · <strong>827 columns</strong> · SHA-256 verified) directly over HTTPS via DuckDB <code>httpfs</code> — covering <strong>19.5M+ multi-source website rankings</strong> (9 sources, 238 countries), <strong>9.0M+ deep-crawled sites</strong>, and <strong>50,000+ tracked technologies</strong>. Archived permanently at CERN Zenodo under Concept DOI <a href="https://doi.org/10.5281/zenodo.25889301" target="_blank" rel="noopener"><code>10.5281/zenodo.25889301</code></a> (<code>v2027.01.3</code>: <a href="https://doi.org/10.5281/zenodo.25893663" target="_blank" rel="noopener"><code>10.5281/zenodo.25893663</code></a>).</p>
       <div class="cta-row">
-        <button type="button" class="btn btn-primary copy-btn" data-copy="git clone https://github.com/sumlator/sumlator-duckdb-cookbook.git &amp;&amp; cd sumlator-duckdb-cookbook &amp;&amp; duckdb &lt; queries/08_infra_spof_and_gdpr_privacy.sql">Copy Quickstart</button>
-        <a class="btn" href="https://github.com/sumlator/sumlator-duckdb-cookbook/releases/tag/v2026.12">Release v2026.12</a>
-        <a class="btn" href="https://huggingface.co/datasets/sumlator/sumlator-open-web-datasets">Hugging Face (20 Configs)</a>
-        <a class="btn" href="https://sumlator.com/datasets">sumlator.com/datasets</a>
-        <a class="btn" href="https://sumlator.com/explorer">Raw Web Explorer</a>
+        <a class="btn btn-primary" href="https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2027-01/CATALOG.json" target="_blank" rel="noopener">Inspect Live 44-Dataset CATALOG.json ↗</a>
+        <a class="btn" href="https://github.com/sumlator/sumlator-open-datasets/blob/main/2027-01/DATA_DICTIONARY.md" target="_blank" rel="noopener">DATA_DICTIONARY.md ↗</a>
+        <a class="btn" href="https://doi.org/10.5281/zenodo.25889301" target="_blank" rel="noopener">Zenodo Concept DOI ↗</a>
+        <a class="btn" href="https://sumlator.github.io/sumlator-python/">Python SDK (SumlatorClient) →</a>
       </div>
       <div class="metrics">
-        <div class="metric"><strong>20 Parquet Sets</strong><span>CC BY 4.0 · GitHub + HF hf://</span></div>
-        <div class="metric"><strong>8 .sql Recipes</strong><span>28 live-verified SELECT queries</span></div>
-        <div class="metric"><strong>19.39M+</strong><span>Multi-source ranked apex domains</span></div>
-        <div class="metric"><strong>6.58M+ / 4.37M+</strong><span>DNS SPOF &amp; GDPR privacy</span></div>
-        <div class="metric"><strong>8 HF Repos</strong><span>huggingface.co/sumlator</span></div>
-        <div class="metric"><strong>0 Auth</strong><span>MIT SQL · CC BY 4.0 Data</span></div>
+        <div class="metric"><strong>44 Datasets</strong><span>CC BY 4.0 · ZSTD Parquet + CSV + JSON</span></div>
+        <div class="metric"><strong>211,110 Rows</strong><span>827 typed columns · SHA-256 verified</span></div>
+        <div class="metric"><strong>15 Notebooks</strong><span>Live public Kaggle &amp; Google Colab</span></div>
+        <div class="metric"><strong>Zero Auth</strong><span>Direct DuckDB read_parquet() over HTTPS</span></div>
+        <div class="metric"><strong>CERN Zenodo</strong><span>Concept DOI 10.5281/zenodo.25889301</span></div>
       </div>
     </div>
 
-    <section id="hf-mirror">
-      <h2>Direct Hugging Face Hub Mirror (<code>hf://datasets/sumlator/...</code>)</h2>
-      <div class="card">
-        <div class="card-head"><span>Query any of the 20 datasets directly from Hugging Face Hub in DuckDB</span><button type="button" class="copy-btn" data-copy="SELECT cohort_key, ROUND(zero_big4_sovereign_all4_pct, 1) AS zero_big4_pct, ROUND(cf_dns_and_host_spof_pct, 1) AS cf_spof_pct
-FROM read_parquet(&#x27;hf://datasets/sumlator/sumlator-open-web-datasets/data/infra-spof-concentration-6m-2026-12.parquet&#x27;)
-WHERE record_type = &#x27;country_spof&#x27; ORDER BY zero_big4_sovereign_all4_pct DESC LIMIT 10;">Copy hf:// SQL</button></div>
-        <pre><code>SELECT cohort_key, ROUND(zero_big4_sovereign_all4_pct, 1) AS zero_big4_pct, ROUND(cf_dns_and_host_spof_pct, 1) AS cf_spof_pct
-FROM read_parquet(&#x27;hf://datasets/sumlator/sumlator-open-web-datasets/data/infra-spof-concentration-6m-2026-12.parquet&#x27;)
-WHERE record_type = &#x27;country_spof&#x27; ORDER BY zero_big4_sovereign_all4_pct DESC LIMIT 10;</code></pre>
-        <p class="card-note">All 20 datasets are live across <strong>8 public CC BY 4.0 repos</strong> at <a href="https://huggingface.co/sumlator">huggingface.co/sumlator</a> (20-config hub: <a href="https://huggingface.co/datasets/sumlator/sumlator-open-web-datasets">sumlator/sumlator-open-web-datasets</a>).</p>
+    <!-- Interactive 44-Dataset DuckDB SQL Recipe Builder -->
+    <section id="builder">
+      <div class="sec-head">
+        <h2>Interactive DuckDB SQL &amp; Python Recipe Builder</h2>
+        <span id="catalog-status" class="sec-sub">Loading live 44-dataset manifest from 2027-01/CATALOG.json...</span>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <span>1. Pick Dataset &amp; Query Recipe</span>
+            <button id="copy-recipe-btn" class="copy-btn" type="button">Copy Recipe</button>
+          </div>
+
+          <div class="two-col" style="gap: 10px;">
+            <div class="field">
+              <label for="pillar-filter">Filter by Pillar</label>
+              <select id="pillar-filter">
+                <option value="all" selected>All Pillars (44 Datasets)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ds-search">Search Dataset Title / ID</label>
+              <input id="ds-search" type="text" placeholder="e.g. crm, adtech, fonts, dmarc, cloud..." />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ds-select">Dataset (Synced Live from 2027-01/CATALOG.json)</label>
+            <select id="ds-select"></select>
+          </div>
+
+          <div class="field">
+            <label for="recipe-mode">Recipe Format</label>
+            <select id="recipe-mode">
+              <option value="oneliner" selected>Curated DuckDB CLI One-Liner (read_parquet)</option>
+              <option value="summarize">DuckDB SUMMARIZE (Column Min/Max/Avg/Nulls)</option>
+              <option value="export">DuckDB Export to Local CSV (COPY ... TO)</option>
+              <option value="python">Python (DuckDB + pip install sumlator SumlatorClient)</option>
+            </select>
+          </div>
+
+          <pre id="recipe-output"></pre>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span id="meta-title">Selected Dataset Manifest</span>
+            <span id="meta-wave" class="badge badge-ok">CC BY 4.0</span>
+          </div>
+          <p id="meta-desc" style="margin:0;font-size:12.5px;color:var(--muted);"></p>
+          <div id="meta-grid" class="meta-grid"></div>
+          <div id="meta-links" class="links-row"></div>
+          <div class="field">
+            <label>Typed Parquet Columns</label>
+            <pre id="meta-cols" style="max-height:175px;"></pre>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="recipes">
-      <h2>8 Standalone Reproducible SQL Recipes (<code>queries/</code>)</h2>
+    <!-- 15 Public Kaggle & Google Colab Notebooks -->
+    <section id="notebooks">
+      <div class="sec-head">
+        <h2>All 15 Public Kaggle &amp; Google Colab Notebooks (46 Charts)</h2>
+        <span class="sec-sub">End-to-end reproducible notebooks pairing CC BY 4.0 Parquet datasets with <code>pip install sumlator</code> (<code>SumlatorClient</code>)</span>
+      </div>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Recipe File</th>
-              <th>Datasets</th>
-              <th>Research Questions Answered</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><a href="https://github.com/sumlator/sumlator-duckdb-cookbook/blob/main/queries/01_security_cliff.sql"><code>queries/01_security_cliff.sql</code></a></td><td><span class="pill">#04, #10, #12</span></td><td>Top-1K vs All-Web security header cliff (HSTS, CSP, DMARC, CAA), modern protocol enterprise skew, Top 12 countries by Security Maturity Index</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/01_security_cliff.sql">Copy Run</button></td></tr><tr><td><a href="https://github.com/sumlator/sumlator-duckdb-cookbook/blob/main/queries/02_ranking_divergence.sql"><code>queries/02_ranking_divergence.sql</code></a></td><td><span class="pill">#18, #01</span></td><td>Pairwise Jaccard &amp; Spearman rho across 9 global ranking sources (19.39M apex domains), multi-source consensus distribution, TLD browser-vs-DNS bias</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/02_ranking_divergence.sql">Copy Run</button></td></tr><tr><td><a href="https://github.com/sumlator/sumlator-duckdb-cookbook/blob/main/queries/03_asn_security_posture.sql"><code>queries/03_asn_security_posture.sql</code></a></td><td><span class="pill">#16, #14</span></td><td>Weighted security posture across 6 hosting provider groups (3.43M reachable sites), Top 15 safest major ASNs, Cloud/ASN concentration (CR1/CR3/HHI)</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/03_asn_security_posture.sql">Copy Run</button></td></tr><tr><td><a href="https://github.com/sumlator/sumlator-duckdb-cookbook/blob/main/queries/04_ai_crawler_policy.sql"><code>queries/04_ai_crawler_policy.sql</code></a></td><td><span class="pill">#09, #03</span></td><td>GPTBot / ClaudeBot / CCBot training-vs-search robots.txt blocking across rank tiers &amp; 25 industries, split-policy rates &amp; /llms.txt adoption</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/04_ai_crawler_policy.sql">Copy Run</button></td></tr><tr><td><a href="https://github.com/sumlator/sumlator-duckdb-cookbook/blob/main/queries/05_cve_exposure.sql"><code>queries/05_cve_exposure.sql</code></a></td><td><span class="pill">#05</span></td><td>Aggregate web CVE passive telemetry with explicit high-confidence vs OS-backport advisory noise separation, Top CISA KEV CVEs by EPSS &amp; exposure</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/05_cve_exposure.sql">Copy Run</button></td></tr><tr><td><a href="https://github.com/sumlator/sumlator-duckdb-cookbook/blob/main/queries/06_tech_stack_gravity_and_migrations.sql"><code>queries/06_tech_stack_gravity_and_migrations.sql</code></a></td><td><span class="pill">#17, #13, #08</span></td><td>Highest-lift organic tech pairings (4.26M sites), longitudinal CMS/framework net migrations &amp; retention, best Grade A/A+ stacks</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/06_tech_stack_gravity_and_migrations.sql">Copy Run</button></td></tr><tr><td><a href="https://github.com/sumlator/sumlator-duckdb-cookbook/blob/main/queries/07_dns_tld_and_commercial_signals.sql"><code>queries/07_dns_tld_and_commercial_signals.sql</code></a></td><td><span class="pill">#06, #15, #11, #07, #01+#02</span></td><td>Enterprise-skew DNS/Email/CA providers (6.01M domains), Top-100K elite-density TLDs, Payments/CMP adoption, Brand Ownership cluster precision, live Top-100K join</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/07_dns_tld_and_commercial_signals.sql">Copy Run</button></td></tr><tr><td><a href="https://github.com/sumlator/sumlator-duckdb-cookbook/blob/main/queries/08_infra_spof_and_gdpr_privacy.sql"><code>queries/08_infra_spof_and_gdpr_privacy.sql</code></a></td><td><span class="pill">#19, #20 (+ hf://)</span></td><td>4-layer web infra SPOF &amp; Big-4 dependency (6.58M DNS), DORA Zero-Big-4 sovereignty, GDPR Cookie CMP &amp; privacy-first analytics (4.37M), programmatic SSP density via Hugging Face hf://</td><td><button type="button" class="copy-btn" data-copy="duckdb &lt; queries/08_infra_spof_and_gdpr_privacy.sql">Copy Run</button></td></tr>
-          </tbody>
+          <thead><tr><th>#</th><th>Notebook Title</th><th>Charts</th><th>Run Live</th></tr></thead>
+          <tbody id="nb-tbody"><tr><td colspan="4">Loading 15 notebooks from CATALOG.json...</td></tr></tbody>
         </table>
       </div>
     </section>
 
-    <section id="oneliners">
-      <h2>20 Live Copy-Paste DuckDB <code>httpfs</code> 1-Liners</h2>
-      <div class="filter-bar">
-        <input id="q-filter" class="filter-input" type="search" placeholder="Filter SQL recipes (e.g. spof, gdpr, cmp, cve, asn, gptbot, hsts, klaviyo)..." aria-label="Filter DuckDB SQL queries">
-        <span id="q-count" class="filter-count">Showing 20 of 20 queries</span>
-      </div>
-      <div class="grid" id="q-grid">
-        <article class="card" data-search="1 top 100k global rankings (8-source rrf consensus) select global_rank, domain, primary_country, crux_rank, tranco_rank, round(pagerank, 2) as pr
-from read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/top-100k-rankings.parquet&#x27;)
-order by global_rank limit 5; top 3 live rows: `#1 google.com (us, pr 9.99)`, `#2 facebook.com (us, pr 9.95)`, `#3 youtube.com (us, pr 9.87)`."><div class="card-head"><span>1. Top 100K Global Rankings (8-Source RRF Consensus)</span><button type="button" class="copy-btn" data-copy="SELECT global_rank, domain, primary_country, crux_rank, tranco_rank, ROUND(pagerank, 2) AS pr
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/top-100k-rankings.parquet&#x27;)
-ORDER BY global_rank LIMIT 5;">Copy SQL</button></div><pre><code>SELECT global_rank, domain, primary_country, crux_rank, tranco_rank, ROUND(pagerank, 2) AS pr
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/top-100k-rankings.parquet&#x27;)
-ORDER BY global_rank LIMIT 5;</code></pre><p class="card-note">Top 3 live rows: <code>#1 google.com (US, PR 9.99)</code>, <code>#2 facebook.com (US, PR 9.95)</code>, <code>#3 youtube.com (US, PR 9.87)</code>.</p></article><article class="card" data-search="2 top 100k web tech stack &amp; infrastructure select cdn_provider, count(*) as sites, round(100.0*avg(has_ipv6::int),1) as ipv6_pct, round(100.0*avg(has_dmarc::int),1) as dmarc_pct
-from read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/top-100k-tech-stack.parquet&#x27;)
-where cdn_provider is not null and cdn_provider &lt;&gt; &#x27;&#x27; group by 1 order by 2 desc limit 5; top 3 live cdns: `cloudflare (2,882 sites, 64.7% ipv6, 79.5% dmarc)`, `amazon cloudfront (1,002 sites, 19.2% ipv6, 88.2% dmarc)`, `akamai (551 sites, 29.4% ipv6, 92.4% dmarc)`."><div class="card-head"><span>2. Top 100K Web Tech Stack &amp; Infrastructure</span><button type="button" class="copy-btn" data-copy="SELECT cdn_provider, COUNT(*) AS sites, ROUND(100.0*AVG(has_ipv6::INT),1) AS ipv6_pct, ROUND(100.0*AVG(has_dmarc::INT),1) AS dmarc_pct
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/top-100k-tech-stack.parquet&#x27;)
-WHERE cdn_provider IS NOT NULL AND cdn_provider &lt;&gt; &#x27;&#x27; GROUP BY 1 ORDER BY 2 DESC LIMIT 5;">Copy SQL</button></div><pre><code>SELECT cdn_provider, COUNT(*) AS sites, ROUND(100.0*AVG(has_ipv6::INT),1) AS ipv6_pct, ROUND(100.0*AVG(has_dmarc::INT),1) AS dmarc_pct
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/top-100k-tech-stack.parquet&#x27;)
-WHERE cdn_provider IS NOT NULL AND cdn_provider &lt;&gt; &#x27;&#x27; GROUP BY 1 ORDER BY 2 DESC LIMIT 5;</code></pre><p class="card-note">Top 3 live CDNs: <code>Cloudflare (2,882 sites, 64.7% IPv6, 79.5% DMARC)</code>, <code>Amazon CloudFront (1,002 sites, 19.2% IPv6, 88.2% DMARC)</code>, <code>Akamai (551 sites, 29.4% IPv6, 92.4% DMARC)</code>.</p></article><article class="card" data-search="3 ai bot blocking &amp; `/llms.txt` segment summary select segment, bot, total_checked, round(disallow_pct, 2) as block_pct, round(llms_txt_pct, 2) as llms_pct
-from read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/ai-bot-blocking-and-llms-txt.parquet&#x27;)
-where bot = &#x27;gptbot&#x27; order by disallow_pct desc; live output: `top_1k` blocks `gptbot` at `23.92%` (`16.69%` `/llms.txt`), `top_100k` at `20.10%`, `top_10k` at `19.35%`."><div class="card-head"><span>3. AI Bot Blocking &amp; <code>/llms.txt</code> Segment Summary</span><button type="button" class="copy-btn" data-copy="SELECT segment, bot, total_checked, ROUND(disallow_pct, 2) AS block_pct, ROUND(llms_txt_pct, 2) AS llms_pct
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/ai-bot-blocking-and-llms-txt.parquet&#x27;)
-WHERE bot = &#x27;GPTBot&#x27; ORDER BY disallow_pct DESC;">Copy SQL</button></div><pre><code>SELECT segment, bot, total_checked, ROUND(disallow_pct, 2) AS block_pct, ROUND(llms_txt_pct, 2) AS llms_pct
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/ai-bot-blocking-and-llms-txt.parquet&#x27;)
-WHERE bot = &#x27;GPTBot&#x27; ORDER BY disallow_pct DESC;</code></pre><p class="card-note">Live output: <code>top_1k</code> blocks <code>GPTBot</code> at <code>23.92%</code> (<code>16.69%</code> <code>/llms.txt</code>), <code>top_100k</code> at <code>20.10%</code>, <code>top_10k</code> at <code>19.35%</code>.</p></article><article class="card" data-search="4 security headers &amp; email authentication distribution select signal, max(case when segment=&#x27;top_1k&#x27; then round(present_pct,1) end) as top1k, max(case when segment=&#x27;all&#x27; then round(present_pct,1) end) as all_web
-from read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/security-headers-and-email-auth.parquet&#x27;)
-where signal in (&#x27;hsts&#x27;,&#x27;csp&#x27;,&#x27;dmarc&#x27;,&#x27;dnssec&#x27;,&#x27;caa&#x27;) group by 1 order by 2 desc; live output: `dmarc 85.9% vs 77.8%`, `hsts 63.5% vs 55.8%`, `csp 44.3% vs 35.3%`, `caa 36.9% vs 21.1%`."><div class="card-head"><span>4. Security Headers &amp; Email Authentication Distribution</span><button type="button" class="copy-btn" data-copy="SELECT signal, MAX(CASE WHEN segment=&#x27;top_1k&#x27; THEN ROUND(present_pct,1) END) AS top1k, MAX(CASE WHEN segment=&#x27;all&#x27; THEN ROUND(present_pct,1) END) AS all_web
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/security-headers-and-email-auth.parquet&#x27;)
-WHERE signal IN (&#x27;hsts&#x27;,&#x27;csp&#x27;,&#x27;dmarc&#x27;,&#x27;dnssec&#x27;,&#x27;caa&#x27;) GROUP BY 1 ORDER BY 2 DESC;">Copy SQL</button></div><pre><code>SELECT signal, MAX(CASE WHEN segment=&#x27;top_1k&#x27; THEN ROUND(present_pct,1) END) AS top1k, MAX(CASE WHEN segment=&#x27;all&#x27; THEN ROUND(present_pct,1) END) AS all_web
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/security-headers-and-email-auth.parquet&#x27;)
-WHERE signal IN (&#x27;hsts&#x27;,&#x27;csp&#x27;,&#x27;dmarc&#x27;,&#x27;dnssec&#x27;,&#x27;caa&#x27;) GROUP BY 1 ORDER BY 2 DESC;</code></pre><p class="card-note">Live output: <code>DMARC 85.9% vs 77.8%</code>, <code>HSTS 63.5% vs 55.8%</code>, <code>CSP 44.3% vs 35.3%</code>, <code>CAA 36.9% vs 21.1%</code>.</p></article><article class="card" data-search="5 web cve passive exposure aggregate telemetry (os-backport separated) select cve_id, tech_slug, affected_sites, round(epss_score*100,1) as epss_pct, is_kev
-from read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-cve-exposure-aggregate-2026-12.parquet&#x27;)
-where confidence_tier=&#x27;high&#x27; and is_kev order by affected_sites desc limit 5; top high-confidence cisa kev aggregate exposures (zero target lists): `cve-2020-11023` (`jquery`, `292,811` sites, `85.5%` epss), `cve-2026-119977` (`wordpress`, `73,431` sites), `cve-2026-87902` (`wordpress`, `62,699` sites, `95.8%` epss)."><div class="card-head"><span>5. Web CVE Passive Exposure Aggregate Telemetry (OS-Backport Separated)</span><button type="button" class="copy-btn" data-copy="SELECT cve_id, tech_slug, affected_sites, ROUND(epss_score*100,1) AS epss_pct, is_kev
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-cve-exposure-aggregate-2026-12.parquet&#x27;)
-WHERE confidence_tier=&#x27;high&#x27; AND is_kev ORDER BY affected_sites DESC LIMIT 5;">Copy SQL</button></div><pre><code>SELECT cve_id, tech_slug, affected_sites, ROUND(epss_score*100,1) AS epss_pct, is_kev
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-cve-exposure-aggregate-2026-12.parquet&#x27;)
-WHERE confidence_tier=&#x27;high&#x27; AND is_kev ORDER BY affected_sites DESC LIMIT 5;</code></pre><p class="card-note">Top high-confidence CISA KEV aggregate exposures (zero target lists): <code>CVE-2020-11023</code> (<code>jquery</code>, <code>292,811</code> sites, <code>85.5%</code> EPSS), <code>CVE-2026-119977</code> (<code>wordpress</code>, <code>73,431</code> sites), <code>CVE-2026-87902</code> (<code>wordpress</code>, <code>62,699</code> sites, <code>95.8%</code> EPSS).</p></article><article class="card" data-search="6 dns, email auth, tls ca &amp; edge infrastructure ecosystems (`6.01m` domains) select ecosystem, name, all_count, round(all_pct,2) as all_pct, round(top_10k_pct,2) as top10k_pct, round(top_10k_vs_all_ratio,1) as skew_x
-from read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/dns-email-ca-ecosystems-6m-2026-12.parquet&#x27;)
-where ecosystem=&#x27;ca_issuer&#x27; order by all_count desc limit 5; live ca leaders: `let&#x27;s encrypt` (`2,489,790` sites, `61.30%` overall vs `24.01%` top-10k), `google trust services` (`1,045,131`, `25.73%`), `sectigo` (`108,407`, `2.67%`, `2.2x` enterprise skew)."><div class="card-head"><span>6. DNS, Email Auth, TLS CA &amp; Edge Infrastructure Ecosystems (<code>6.01M</code> Domains)</span><button type="button" class="copy-btn" data-copy="SELECT ecosystem, name, all_count, ROUND(all_pct,2) AS all_pct, ROUND(top_10k_pct,2) AS top10k_pct, ROUND(top_10k_vs_all_ratio,1) AS skew_x
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/dns-email-ca-ecosystems-6m-2026-12.parquet&#x27;)
-WHERE ecosystem=&#x27;ca_issuer&#x27; ORDER BY all_count DESC LIMIT 5;">Copy SQL</button></div><pre><code>SELECT ecosystem, name, all_count, ROUND(all_pct,2) AS all_pct, ROUND(top_10k_pct,2) AS top10k_pct, ROUND(top_10k_vs_all_ratio,1) AS skew_x
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/dns-email-ca-ecosystems-6m-2026-12.parquet&#x27;)
-WHERE ecosystem=&#x27;ca_issuer&#x27; ORDER BY all_count DESC LIMIT 5;</code></pre><p class="card-note">Live CA leaders: <code>Let&#x27;s Encrypt</code> (<code>2,489,790</code> sites, <code>61.30%</code> overall vs <code>24.01%</code> Top-10K), <code>Google Trust Services</code> (<code>1,045,131</code>, <code>25.73%</code>), <code>Sectigo</code> (<code>108,407</code>, <code>2.67%</code>, <code>2.2x</code> enterprise skew).</p></article><article class="card" data-search="7 website industry categories (`1.09m`) &amp; brand ownership clusters (`4.67m`) select name, distinct_domains, round(share_pct,2) as share_pct, round(sec_grade_a_pct,1) as grade_a_pct, top_market_country
-from read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/category-and-ownership-clusters-summary-2026-12.parquet&#x27;)
-where record_type=&#x27;website_category&#x27; order by distinct_domains desc limit 5; top categories: `e-commerce` (`177,947` domains, `45.1%` grade a), `d2c &amp; brand stores` (`111,533`, `56.9%` grade a), `education` (`73,862`, `21.6%` grade a)."><div class="card-head"><span>7. Website Industry Categories (<code>1.09M</code>) &amp; Brand Ownership Clusters (<code>4.67M</code>)</span><button type="button" class="copy-btn" data-copy="SELECT name, distinct_domains, ROUND(share_pct,2) AS share_pct, ROUND(sec_grade_a_pct,1) AS grade_a_pct, top_market_country
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/category-and-ownership-clusters-summary-2026-12.parquet&#x27;)
-WHERE record_type=&#x27;website_category&#x27; ORDER BY distinct_domains DESC LIMIT 5;">Copy SQL</button></div><pre><code>SELECT name, distinct_domains, ROUND(share_pct,2) AS share_pct, ROUND(sec_grade_a_pct,1) AS grade_a_pct, top_market_country
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/category-and-ownership-clusters-summary-2026-12.parquet&#x27;)
-WHERE record_type=&#x27;website_category&#x27; ORDER BY distinct_domains DESC LIMIT 5;</code></pre><p class="card-note">Top categories: <code>E-Commerce</code> (<code>177,947</code> domains, <code>45.1%</code> Grade A), <code>D2C &amp; Brand Stores</code> (<code>111,533</code>, <code>56.9%</code> Grade A), <code>Education</code> (<code>73,862</code>, <code>21.6%</code> Grade A).</p></article><article class="card" data-search="8 web tech stack market share &amp; security posture (`6.6m` sites) select tech_name, category, graded_sites, round(grade_a_or_aplus_pct,1) as grade_a_pct, round(hsts_pct,1) as hsts_pct
-from read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-tech-stack-and-security-posture-6m-2026-12.parquet&#x27;)
-where record_type=&#x27;stack_security_posture&#x27; and graded_sites&gt;=10000 order by grade_a_or_aplus_pct desc limit 5; highest-hardened major stacks: `shopify` (`89.3%` grade a/a+, `93.3%` hsts), `ruby on rails` (`55.6%` grade a/a+), `next.js` (`38.5%` grade a/a+, `65.8%` hsts)."><div class="card-head"><span>8. Web Tech Stack Market Share &amp; Security Posture (<code>6.6M</code> Sites)</span><button type="button" class="copy-btn" data-copy="SELECT tech_name, category, graded_sites, ROUND(grade_a_or_aplus_pct,1) AS grade_a_pct, ROUND(hsts_pct,1) AS hsts_pct
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-tech-stack-and-security-posture-6m-2026-12.parquet&#x27;)
-WHERE record_type=&#x27;stack_security_posture&#x27; AND graded_sites&gt;=10000 ORDER BY grade_a_or_aplus_pct DESC LIMIT 5;">Copy SQL</button></div><pre><code>SELECT tech_name, category, graded_sites, ROUND(grade_a_or_aplus_pct,1) AS grade_a_pct, ROUND(hsts_pct,1) AS hsts_pct
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-tech-stack-and-security-posture-6m-2026-12.parquet&#x27;)
-WHERE record_type=&#x27;stack_security_posture&#x27; AND graded_sites&gt;=10000 ORDER BY grade_a_or_aplus_pct DESC LIMIT 5;</code></pre><p class="card-note">Highest-hardened major stacks: <code>Shopify</code> (<code>89.3%</code> Grade A/A+, <code>93.3%</code> HSTS), <code>Ruby on Rails</code> (<code>55.6%</code> Grade A/A+), <code>Next.js</code> (<code>38.5%</code> Grade A/A+, <code>65.8%</code> HSTS).</p></article><article class="card" data-search="9 ai crawler `robots.txt` blocking &amp; `/llms.txt` policy (`2.31m` sites) select segment_name, max(case when bot_or_metric=&#x27;gptbot&#x27; then round(disallow_pct,1) end) as gptbot_blk, max(case when bot_or_metric=&#x27;oai-searchbot&#x27; then round(disallow_pct,1) end) as search_blk
-from read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/ai-crawlers-and-llms-txt-6m-2026-12.parquet&#x27;)
-where segment_type=&#x27;website_category&#x27; group by 1 having max(bots_checked)&gt;=5000 order by 2 desc limit 5; top training-vs-search split industries: `gaming` (`24.9%` block `gptbot` vs `1.9%` block `oai-searchbot`), `daily &amp; world news` (`20.7%` vs `3.6%`), `news &amp; media` (`16.1%` vs `3.4%`)."><div class="card-head"><span>9. AI Crawler <code>robots.txt</code> Blocking &amp; <code>/llms.txt</code> Policy (<code>2.31M</code> Sites)</span><button type="button" class="copy-btn" data-copy="SELECT segment_name, MAX(CASE WHEN bot_or_metric=&#x27;GPTBot&#x27; THEN ROUND(disallow_pct,1) END) AS gptbot_blk, MAX(CASE WHEN bot_or_metric=&#x27;OAI-SearchBot&#x27; THEN ROUND(disallow_pct,1) END) AS search_blk
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/ai-crawlers-and-llms-txt-6m-2026-12.parquet&#x27;)
-WHERE segment_type=&#x27;website_category&#x27; GROUP BY 1 HAVING MAX(bots_checked)&gt;=5000 ORDER BY 2 DESC LIMIT 5;">Copy SQL</button></div><pre><code>SELECT segment_name, MAX(CASE WHEN bot_or_metric=&#x27;GPTBot&#x27; THEN ROUND(disallow_pct,1) END) AS gptbot_blk, MAX(CASE WHEN bot_or_metric=&#x27;OAI-SearchBot&#x27; THEN ROUND(disallow_pct,1) END) AS search_blk
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/ai-crawlers-and-llms-txt-6m-2026-12.parquet&#x27;)
-WHERE segment_type=&#x27;website_category&#x27; GROUP BY 1 HAVING MAX(bots_checked)&gt;=5000 ORDER BY 2 DESC LIMIT 5;</code></pre><p class="card-note">Top training-vs-search split industries: <code>Gaming</code> (<code>24.9%</code> block <code>GPTBot</code> vs <code>1.9%</code> block <code>OAI-SearchBot</code>), <code>Daily &amp; World News</code> (<code>20.7%</code> vs <code>3.6%</code>), <code>News &amp; Media</code> (<code>16.1%</code> vs <code>3.4%</code>).</p></article><article class="card" data-search="10 modern web protocols &amp; frameworks by rank tier select name, max(case when rank_tier=&#x27;top_1k&#x27; then round(adoption_pct,1) end) as top1k, max(case when rank_tier=&#x27;all&#x27; then round(adoption_pct,1) end) as all_web, round(max(top_1k_vs_all_ratio),2) as ratio
-from read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/modern-web-protocols-and-frameworks-6m-2026-12.parquet&#x27;)
-where category=&#x27;frontend_framework&#x27; group by 1 order by 2 desc limit 5; live frontend elite skew: `next.js` (`14.0%` top-1k vs `4.2%` all-web = `3.35x`), `react` (`3.4%` vs `4.8%`), `vue.js` (`2.3%` vs `1.4%` = `1.71x`)."><div class="card-head"><span>10. Modern Web Protocols &amp; Frameworks by Rank Tier</span><button type="button" class="copy-btn" data-copy="SELECT name, MAX(CASE WHEN rank_tier=&#x27;top_1k&#x27; THEN ROUND(adoption_pct,1) END) AS top1k, MAX(CASE WHEN rank_tier=&#x27;all&#x27; THEN ROUND(adoption_pct,1) END) AS all_web, ROUND(MAX(top_1k_vs_all_ratio),2) AS ratio
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/modern-web-protocols-and-frameworks-6m-2026-12.parquet&#x27;)
-WHERE category=&#x27;frontend_framework&#x27; GROUP BY 1 ORDER BY 2 DESC LIMIT 5;">Copy SQL</button></div><pre><code>SELECT name, MAX(CASE WHEN rank_tier=&#x27;top_1k&#x27; THEN ROUND(adoption_pct,1) END) AS top1k, MAX(CASE WHEN rank_tier=&#x27;all&#x27; THEN ROUND(adoption_pct,1) END) AS all_web, ROUND(MAX(top_1k_vs_all_ratio),2) AS ratio
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/modern-web-protocols-and-frameworks-6m-2026-12.parquet&#x27;)
-WHERE category=&#x27;frontend_framework&#x27; GROUP BY 1 ORDER BY 2 DESC LIMIT 5;</code></pre><p class="card-note">Live frontend elite skew: <code>Next.js</code> (<code>14.0%</code> Top-1K vs <code>4.2%</code> all-web = <code>3.35x</code>), <code>React</code> (<code>3.4%</code> vs <code>4.8%</code>), <code>Vue.js</code> (<code>2.3%</code> vs <code>1.4%</code> = <code>1.71x</code>).</p></article><article class="card" data-search="11 payments, analytics, cookie cmp &amp; b2b signals (`3.77m` sites) select category, name, round(adoption_pct,2) as top10k_pct, round(top_10k_vs_all_ratio,1) as skew_x
-from read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/payments-analytics-cmp-and-b2b-6m-2026-12.parquet&#x27;)
-where rank_tier=&#x27;top_10k&#x27; and category=&#x27;payments&#x27; order by adoption_pct desc limit 5; live top-10k payment signals: `stripe` (`0.47%`, `1.1x` skew), `apple pay` (`0.31%`), `paypal` (`0.13%`)."><div class="card-head"><span>11. Payments, Analytics, Cookie CMP &amp; B2B Signals (<code>3.77M</code> Sites)</span><button type="button" class="copy-btn" data-copy="SELECT category, name, ROUND(adoption_pct,2) AS top10k_pct, ROUND(top_10k_vs_all_ratio,1) AS skew_x
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/payments-analytics-cmp-and-b2b-6m-2026-12.parquet&#x27;)
-WHERE rank_tier=&#x27;top_10k&#x27; AND category=&#x27;payments&#x27; ORDER BY adoption_pct DESC LIMIT 5;">Copy SQL</button></div><pre><code>SELECT category, name, ROUND(adoption_pct,2) AS top10k_pct, ROUND(top_10k_vs_all_ratio,1) AS skew_x
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/payments-analytics-cmp-and-b2b-6m-2026-12.parquet&#x27;)
-WHERE rank_tier=&#x27;top_10k&#x27; AND category=&#x27;payments&#x27; ORDER BY adoption_pct DESC LIMIT 5;</code></pre><p class="card-note">Live Top-10K payment signals: <code>Stripe</code> (<code>0.47%</code>, <code>1.1x</code> skew), <code>Apple Pay</code> (<code>0.31%</code>), <code>PayPal</code> (<code>0.13%</code>).</p></article><article class="card" data-search="12 global country web security &amp; stack index (`64` countries) select country_code, country_name, round(security_maturity_index,2) as sec_idx, round(dmarc_pct,1) as dmarc_pct, round(http3_pct,1) as h3_pct
-from read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/country-web-security-and-stack-index-2026-12.parquet&#x27;)
-order by security_maturity_index desc limit 5; top 3 nations: `sg singapore (56.66 index, 63.8% dmarc, 43.6% http/3)`, `au australia (56.28, 78.5% dmarc, 52.1% http/3)`, `nz new zealand (55.25, 72.4% dmarc)`."><div class="card-head"><span>12. Global Country Web Security &amp; Stack Index (<code>64</code> Countries)</span><button type="button" class="copy-btn" data-copy="SELECT country_code, country_name, ROUND(security_maturity_index,2) AS sec_idx, ROUND(dmarc_pct,1) AS dmarc_pct, ROUND(http3_pct,1) AS h3_pct
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/country-web-security-and-stack-index-2026-12.parquet&#x27;)
-ORDER BY security_maturity_index DESC LIMIT 5;">Copy SQL</button></div><pre><code>SELECT country_code, country_name, ROUND(security_maturity_index,2) AS sec_idx, ROUND(dmarc_pct,1) AS dmarc_pct, ROUND(http3_pct,1) AS h3_pct
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/country-web-security-and-stack-index-2026-12.parquet&#x27;)
-ORDER BY security_maturity_index DESC LIMIT 5;</code></pre><p class="card-note">Top 3 nations: <code>SG Singapore (56.66 index, 63.8% DMARC, 43.6% HTTP/3)</code>, <code>AU Australia (56.28, 78.5% DMARC, 52.1% HTTP/3)</code>, <code>NZ New Zealand (55.25, 72.4% DMARC)</code>.</p></article><article class="card" data-search="13 e-commerce, cms rank tiers &amp; longitudinal migrations select name, mig_before_sites, mig_after_sites, mig_net_change, round(mig_retention_pct,1) as ret_pct
-from read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/ecommerce-cms-and-migrations-6m-2026-12.parquet&#x27;)
-where record_type=&#x27;longitudinal_migration&#x27; order by mig_net_change desc limit 5; top net gainers: `cloudflare (+228 net, 99.1% retention)`, `nginx (+183 net, 97.8% retention)`, `astro (+80 net, 99.2% retention)`."><div class="card-head"><span>13. E-Commerce, CMS Rank Tiers &amp; Longitudinal Migrations</span><button type="button" class="copy-btn" data-copy="SELECT name, mig_before_sites, mig_after_sites, mig_net_change, ROUND(mig_retention_pct,1) AS ret_pct
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/ecommerce-cms-and-migrations-6m-2026-12.parquet&#x27;)
-WHERE record_type=&#x27;longitudinal_migration&#x27; ORDER BY mig_net_change DESC LIMIT 5;">Copy SQL</button></div><pre><code>SELECT name, mig_before_sites, mig_after_sites, mig_net_change, ROUND(mig_retention_pct,1) AS ret_pct
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/ecommerce-cms-and-migrations-6m-2026-12.parquet&#x27;)
-WHERE record_type=&#x27;longitudinal_migration&#x27; ORDER BY mig_net_change DESC LIMIT 5;</code></pre><p class="card-note">Top net gainers: <code>Cloudflare (+228 net, 99.1% retention)</code>, <code>Nginx (+183 net, 97.8% retention)</code>, <code>Astro (+80 net, 99.2% retention)</code>.</p></article><article class="card" data-search="14 web centralization, cloud/asn hhi &amp; cross-border sovereignty select rank_tier, total_sites, round(cr1_pct,1) as cr1, round(cr3_pct,1) as cr3, round(hhi_index,0) as hhi
-from read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-centralization-cloud-asn-6m-2026-12.parquet&#x27;)
-where record_type=&#x27;asn_concentration&#x27; order by total_sites; live asn concentration: `top_1k` (`cr1 19.7%, cr3 43.8%, hhi 821`), `top_10k` (`cr1 23.7%, cr3 46.2%, hhi 957`), `top_100k` (`cr1 31.3%, cr3 50.0%, hhi 1,260`)."><div class="card-head"><span>14. Web Centralization, Cloud/ASN HHI &amp; Cross-Border Sovereignty</span><button type="button" class="copy-btn" data-copy="SELECT rank_tier, total_sites, ROUND(cr1_pct,1) AS cr1, ROUND(cr3_pct,1) AS cr3, ROUND(hhi_index,0) AS hhi
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-centralization-cloud-asn-6m-2026-12.parquet&#x27;)
-WHERE record_type=&#x27;asn_concentration&#x27; ORDER BY total_sites;">Copy SQL</button></div><pre><code>SELECT rank_tier, total_sites, ROUND(cr1_pct,1) AS cr1, ROUND(cr3_pct,1) AS cr3, ROUND(hhi_index,0) AS hhi
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-centralization-cloud-asn-6m-2026-12.parquet&#x27;)
-WHERE record_type=&#x27;asn_concentration&#x27; ORDER BY total_sites;</code></pre><p class="card-note">Live ASN concentration: <code>top_1k</code> (<code>CR1 19.7%, CR3 43.8%, HHI 821</code>), <code>top_10k</code> (<code>CR1 23.7%, CR3 46.2%, HHI 957</code>), <code>top_100k</code> (<code>CR1 31.3%, CR3 50.0%, HHI 1,260</code>).</p></article><article class="card" data-search="15 global tld economy, elite density &amp; security (`19.39m` domains) select tld, tld_class, ranked_domains, round(elite_density_top_100k_pct,2) as top100k_pct, round(security_maturity_index,1) as sec_idx
-from read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/tld-economy-and-security-19m-2026-12.parquet&#x27;)
-where ranked_domains&gt;=25000 order by elite_density_top_100k_pct desc limit 5; top elite-density tlds: `.io` (`1.63%` in top-100k, `40.8` sec index), `.ai` (`1.20%` in top-100k, `52.8` sec index), `.tw` (`1.06%`)."><div class="card-head"><span>15. Global TLD Economy, Elite Density &amp; Security (<code>19.39M</code> Domains)</span><button type="button" class="copy-btn" data-copy="SELECT tld, tld_class, ranked_domains, ROUND(elite_density_top_100k_pct,2) AS top100k_pct, ROUND(security_maturity_index,1) AS sec_idx
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/tld-economy-and-security-19m-2026-12.parquet&#x27;)
-WHERE ranked_domains&gt;=25000 ORDER BY elite_density_top_100k_pct DESC LIMIT 5;">Copy SQL</button></div><pre><code>SELECT tld, tld_class, ranked_domains, ROUND(elite_density_top_100k_pct,2) AS top100k_pct, ROUND(security_maturity_index,1) AS sec_idx
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/tld-economy-and-security-19m-2026-12.parquet&#x27;)
-WHERE ranked_domains&gt;=25000 ORDER BY elite_density_top_100k_pct DESC LIMIT 5;</code></pre><p class="card-note">Top elite-density TLDs: <code>.io</code> (<code>1.63%</code> in Top-100K, <code>40.8</code> sec index), <code>.ai</code> (<code>1.20%</code> in Top-100K, <code>52.8</code> sec index), <code>.tw</code> (<code>1.06%</code>).</p></article><article class="card" data-search="16 hosting provider &amp; asn security posture (top `500` asns, `3.43m` sites) select asn, asn_name, provider_group, domains_crawled, round(security_index_score,1) as sec_idx
-from read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/hosting-asn-security-posture-6m-2026-12.parquet&#x27;)
-where domains_crawled&gt;=10000 order by security_index_score desc limit 5; top asns (`&gt;=10k` sites): `as29222 infomaniak (56.1)`, `as30148 sucuri (55.9)`, `as47583 hostinger (51.0)`."><div class="card-head"><span>16. Hosting Provider &amp; ASN Security Posture (Top <code>500</code> ASNs, <code>3.43M</code> Sites)</span><button type="button" class="copy-btn" data-copy="SELECT asn, asn_name, provider_group, domains_crawled, ROUND(security_index_score,1) AS sec_idx
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/hosting-asn-security-posture-6m-2026-12.parquet&#x27;)
-WHERE domains_crawled&gt;=10000 ORDER BY security_index_score DESC LIMIT 5;">Copy SQL</button></div><pre><code>SELECT asn, asn_name, provider_group, domains_crawled, ROUND(security_index_score,1) AS sec_idx
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/hosting-asn-security-posture-6m-2026-12.parquet&#x27;)
-WHERE domains_crawled&gt;=10000 ORDER BY security_index_score DESC LIMIT 5;</code></pre><p class="card-note">Top ASNs (<code>&gt;=10K</code> sites): <code>AS29222 Infomaniak (56.1)</code>, <code>AS30148 Sucuri (55.9)</code>, <code>AS47583 Hostinger (51.0)</code>.</p></article><article class="card" data-search="17 web tech stack co-occurrence gravity matrix (top `500` pairs, `4.26m` sites) select tech_a_name || &#x27; + &#x27; || tech_b_name as pair, cooccurrence_sites, round(lift,1) as lift, round(hsts_pct,1) as hsts_pct
-from read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-tech-cooccurrence-gravity-4m-2026-12.parquet&#x27;)
-where signal_class=&#x27;organic_stack_pairing&#x27; and cooccurrence_sites&gt;=10000 order by lift desc limit 5; strongest organic gravity pairs: `klaviyo + shop pay (41.0x lift, 99.7% hsts)`, `apple pay + klaviyo (35.4x lift)`, `klaviyo + shopify (33.9x lift)`."><div class="card-head"><span>17. Web Tech Stack Co-Occurrence Gravity Matrix (Top <code>500</code> Pairs, <code>4.26M</code> Sites)</span><button type="button" class="copy-btn" data-copy="SELECT tech_a_name || &#x27; + &#x27; || tech_b_name AS pair, cooccurrence_sites, ROUND(lift,1) AS lift, ROUND(hsts_pct,1) AS hsts_pct
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-tech-cooccurrence-gravity-4m-2026-12.parquet&#x27;)
-WHERE signal_class=&#x27;organic_stack_pairing&#x27; AND cooccurrence_sites&gt;=10000 ORDER BY lift DESC LIMIT 5;">Copy SQL</button></div><pre><code>SELECT tech_a_name || &#x27; + &#x27; || tech_b_name AS pair, cooccurrence_sites, ROUND(lift,1) AS lift, ROUND(hsts_pct,1) AS hsts_pct
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/web-tech-cooccurrence-gravity-4m-2026-12.parquet&#x27;)
-WHERE signal_class=&#x27;organic_stack_pairing&#x27; AND cooccurrence_sites&gt;=10000 ORDER BY lift DESC LIMIT 5;</code></pre><p class="card-note">Strongest organic gravity pairs: <code>Klaviyo + Shop Pay (41.0x lift, 99.7% HSTS)</code>, <code>Apple Pay + Klaviyo (35.4x lift)</code>, <code>Klaviyo + Shopify (33.9x lift)</code>.</p></article><article class="card" data-search="18 multi-source web ranking divergence (`9` sources, `19.39m` apex domains) select source_a, source_b, intersection_count, round(jaccard_pct,1) as jaccard_pct, round(spearman_rho,3) as rho
-from read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/multisource-web-ranking-divergence-19m-2026-12.parquet&#x27;)
-where record_type=&#x27;pairwise_divergence&#x27; and tier=&#x27;top_100k&#x27; order by jaccard_pct desc limit 5; highest pairwise top-100k agreement: `majestic &lt;-&gt; open pagerank` (`49.7%` jaccard, `rho 0.688`), `tranco &lt;-&gt; host.io` (`39.6%` jaccard, `rho 0.746`), `cf radar &lt;-&gt; tranco` (`36.2%` jaccard, `rho 0.518`)."><div class="card-head"><span>18. Multi-Source Web Ranking Divergence (<code>9</code> Sources, <code>19.39M</code> Apex Domains)</span><button type="button" class="copy-btn" data-copy="SELECT source_a, source_b, intersection_count, ROUND(jaccard_pct,1) AS jaccard_pct, ROUND(spearman_rho,3) AS rho
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/multisource-web-ranking-divergence-19m-2026-12.parquet&#x27;)
-WHERE record_type=&#x27;pairwise_divergence&#x27; AND tier=&#x27;top_100k&#x27; ORDER BY jaccard_pct DESC LIMIT 5;">Copy SQL</button></div><pre><code>SELECT source_a, source_b, intersection_count, ROUND(jaccard_pct,1) AS jaccard_pct, ROUND(spearman_rho,3) AS rho
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/multisource-web-ranking-divergence-19m-2026-12.parquet&#x27;)
-WHERE record_type=&#x27;pairwise_divergence&#x27; AND tier=&#x27;top_100k&#x27; ORDER BY jaccard_pct DESC LIMIT 5;</code></pre><p class="card-note">Highest pairwise Top-100K agreement: <code>Majestic &lt;-&gt; Open PageRank</code> (<code>49.7%</code> Jaccard, <code>rho 0.688</code>), <code>Tranco &lt;-&gt; Host.io</code> (<code>39.6%</code> Jaccard, <code>rho 0.746</code>), <code>CF Radar &lt;-&gt; Tranco</code> (<code>36.2%</code> Jaccard, <code>rho 0.518</code>).</p></article><article class="card" data-search="19 global 4-layer web infrastructure spof &amp; vendor concentration (`6.58m` domains) select cohort_key as industry, total_dns_domains, round(mean_4layer_hhi, 0) as mean_hhi, round(cf_dns_and_host_spof_pct, 1) as cf_spof_pct, round(big4_any_layer_all4_pct, 1) as big4_pct
-from read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/infra-spof-concentration-6m-2026-12.parquet&#x27;)
-where record_type = &#x27;industry_spof&#x27; order by cf_dns_and_host_spof_pct desc limit 5; highest cloudflare dns+host dual-layer spof industries: `gaming (76.4%, 94.8% big-4)`, `sports (71.1%)`, `daily-news (61.9%)`, `saas-b2b (60.6%, all 4 layers &gt; 2,500 hhi)`."><div class="card-head"><span>19. Global 4-Layer Web Infrastructure SPOF &amp; Vendor Concentration (<code>6.58M</code> Domains)</span><button type="button" class="copy-btn" data-copy="SELECT cohort_key AS industry, total_dns_domains, ROUND(mean_4layer_hhi, 0) AS mean_hhi, ROUND(cf_dns_and_host_spof_pct, 1) AS cf_spof_pct, ROUND(big4_any_layer_all4_pct, 1) AS big4_pct
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/infra-spof-concentration-6m-2026-12.parquet&#x27;)
-WHERE record_type = &#x27;industry_spof&#x27; ORDER BY cf_dns_and_host_spof_pct DESC LIMIT 5;">Copy SQL</button></div><pre><code>SELECT cohort_key AS industry, total_dns_domains, ROUND(mean_4layer_hhi, 0) AS mean_hhi, ROUND(cf_dns_and_host_spof_pct, 1) AS cf_spof_pct, ROUND(big4_any_layer_all4_pct, 1) AS big4_pct
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/infra-spof-concentration-6m-2026-12.parquet&#x27;)
-WHERE record_type = &#x27;industry_spof&#x27; ORDER BY cf_dns_and_host_spof_pct DESC LIMIT 5;</code></pre><p class="card-note">Highest Cloudflare DNS+Host dual-layer SPOF industries: <code>gaming (76.4%, 94.8% Big-4)</code>, <code>sports (71.1%)</code>, <code>daily-news (61.9%)</code>, <code>saas-b2b (60.6%, all 4 layers &gt; 2,500 HHI)</code>.</p></article><article class="card" data-search="20 global gdpr cookie cmp, privacy analytics &amp; ad-tech density (`4.37m` sites) select cohort_key as country, jurisdiction_group, round(any_cmp_pct, 2) as cmp_pct, top_cmp_vendor, round(privacy_first_analytics_pct, 2) as priv_pct
-from read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/gdpr-cmp-analytics-adtech-density-4m-2026-12.parquet&#x27;)
-where record_type = &#x27;country_privacy_index&#x27; order by any_cmp_pct desc limit 5; top cookie cmp adoption nations: `it italy (32.08%, iubenda)`, `dk denmark (22.09%, cookiebot)`, `es spain (17.87%)`, `se sweden (16.97%)`, `de germany (16.90%, 10.16% privacy-first analytics)`."><div class="card-head"><span>20. Global GDPR Cookie CMP, Privacy Analytics &amp; Ad-Tech Density (<code>4.37M</code> Sites)</span><button type="button" class="copy-btn" data-copy="SELECT cohort_key AS country, jurisdiction_group, ROUND(any_cmp_pct, 2) AS cmp_pct, top_cmp_vendor, ROUND(privacy_first_analytics_pct, 2) AS priv_pct
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/gdpr-cmp-analytics-adtech-density-4m-2026-12.parquet&#x27;)
-WHERE record_type = &#x27;country_privacy_index&#x27; ORDER BY any_cmp_pct DESC LIMIT 5;">Copy SQL</button></div><pre><code>SELECT cohort_key AS country, jurisdiction_group, ROUND(any_cmp_pct, 2) AS cmp_pct, top_cmp_vendor, ROUND(privacy_first_analytics_pct, 2) AS priv_pct
-FROM read_parquet(&#x27;https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2026-12/gdpr-cmp-analytics-adtech-density-4m-2026-12.parquet&#x27;)
-WHERE record_type = &#x27;country_privacy_index&#x27; ORDER BY any_cmp_pct DESC LIMIT 5;</code></pre><p class="card-note">Top Cookie CMP adoption nations: <code>IT Italy (32.08%, Iubenda)</code>, <code>DK Denmark (22.09%, Cookiebot)</code>, <code>ES Spain (17.87%)</code>, <code>SE Sweden (16.97%)</code>, <code>DE Germany (16.90%, 10.16% privacy-first analytics)</code>.</p></article>
-      </div>
-    </section>
-
+    <!-- Ecosystem Cross-Links -->
     <section id="ecosystem">
-      <h2>Sumlator Open-Source Portals &amp; Live Tools</h2>
-      <div class="links-grid">
-        <div>
-          <strong>All 6 Sumlator GitHub Pages Portals (6/6)</strong>
-          <ul>
-            <li><a href="https://sumlator.github.io/sumlator-open-datasets/">Open Datasets Portal</a> (<a href="https://github.com/sumlator/sumlator-open-datasets">GitHub</a>) — Upstream 20 CC BY 4.0 Parquet/CSV &amp; SHA-256 releases</li>
-            <li><a href="https://sumlator.github.io/sumlator-mcp/">Official MCP Server Portal</a> (<a href="https://github.com/sumlator/sumlator-mcp">GitHub</a>) — 20 zero-auth MCP tools (Official MCP Registry v2.0.0 + npm + GHCR)</li>
-            <li><a href="https://sumlator.github.io/sumlator-cli/">Sumlator CLI Portal</a> (<a href="https://github.com/sumlator/sumlator-cli">GitHub</a>) — v2.0.0 CLI (npm, Homebrew, Scoop, GHCR)</li>
-            <li><a href="https://sumlator.github.io/sumlator-security-audit/">GitHub Action Portal</a> (<a href="https://github.com/sumlator/sumlator-security-audit">GitHub</a>) — CI/CD HTTP security, TLS, SPF &amp; DMARC gate</li>
-            <li><a href="https://sumlator.github.io/sumlator-sheets/">Google Sheets Portal</a> (<a href="https://github.com/sumlator/sumlator-sheets">GitHub</a>) — Free Apps Script domain intelligence formulas</li>
-          </ul>
-        </div>
-        <div>
-          <strong>Live Sumlator Platform &amp; Mirrors</strong>
-          <ul>
-            <li><a href="https://huggingface.co/sumlator">Hugging Face Hub Organization (8 Public CC BY 4.0 Repos)</a></li>
-            <li><a href="https://www.kaggle.com/datasets/sumlator/sumlator-open-web-datasets-2026-12">Kaggle Open Datasets Mirror (8 Public CC BY 4.0 Repos)</a></li>
-            <li><a href="https://sumlator.com/datasets">Open Datasets &amp; Methodology (sumlator.com/datasets)</a></li>
-            <li><a href="https://sumlator.com/explorer">Raw HTML, Header &amp; Tech Search (sumlator.com/explorer)</a></li>
-            <li><a href="https://sumlator.com/reports">SHA-256 Verified Empirical Studies (sumlator.com/reports)</a></li>
-            <li><a href="https://sumlator.com/cve">Aggregate Web CVE Telemetry (sumlator.com/cve)</a></li>
-            <li><a href="https://sumlator.com/developers">OpenAPI 3.1 &amp; MCP Docs (sumlator.com/developers)</a></li>
-          </ul>
-        </div>
+      <div class="sec-head">
+        <h2>Sumlator Open Ecosystem (6 Live HF Spaces · 14 GitHub Pages Portals)</h2>
+        <span class="sec-sub">Zero auth · MIT Code · CC BY 4.0 Open Data · CERN Zenodo <code>10.5281/zenodo.25889301</code></span>
+      </div>
+      <div class="cta-row">
+        <a class="btn" href="https://huggingface.co/spaces/sumlator/tech-stack-vs-tech-stack-benchmark" target="_blank" rel="noopener">HF Space #6: Tech vs Tech ↗</a>
+        <a class="btn" href="https://sumlator.github.io/sumlator-open-datasets/">Open Datasets Portal →</a>
+        <a class="btn" href="https://sumlator.github.io/sumlator-python/">Python SDK →</a>
+        <a class="btn" href="https://sumlator.github.io/sumlator-go/">Go SDK →</a>
+        <a class="btn" href="https://sumlator.github.io/sumlator-php/">PHP SDK →</a>
+        <a class="btn" href="https://sumlator.github.io/sumlator-sheets/">Google Sheets →</a>
+        <a class="btn" href="https://sumlator.github.io/n8n-nodes-sumlator/">n8n Workflow Studio →</a>
+        <a class="btn" href="https://sumlator.github.io/sumlator-mcp/">MCP Server (28 Tools) →</a>
       </div>
     </section>
 
     <footer>
-      <span>SQL &amp; scripts MIT Licensed · Datasets CC BY 4.0 · Attribution: Sumlator (https://sumlator.com).</span>
-      <span>Published by <a href="https://sumlator.com">Sumlator</a> · <a href="https://github.com/sumlator/sumlator-duckdb-cookbook">GitHub</a></span>
+      <span>MIT Code · CC BY 4.0 Open Data · CERN Zenodo Concept DOI <a href="https://doi.org/10.5281/zenodo.25889301" target="_blank" rel="noopener">10.5281/zenodo.25889301</a> (v2027.01.3: <a href="https://doi.org/10.5281/zenodo.25893663" target="_blank" rel="noopener">10.5281/zenodo.25893663</a>)</span>
+      <span class="footer-links">
+        <a href="https://sumlator.com" target="_blank" rel="noopener">sumlator.com</a>
+        <a href="https://github.com/sumlator/sumlator-duckdb-cookbook" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://sumlator.github.io/" target="_blank" rel="noopener">All Portals</a>
+        <a href="./llms.txt">llms.txt</a>
+      </span>
     </footer>
   </div>
+
   <script>
-    document.querySelectorAll('.copy-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var val = btn.getAttribute('data-copy') || '';
-        if (!val) return;
-        var orig = btn.textContent;
+    (function () {
+      "use strict";
+
+      var CATALOG_URL = "https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2027-01/CATALOG.json";
+      var FALLBACK_DS = [
+        {
+          id: "marketing-crm-and-live-chat-stack-9m",
+          wave: "Wave 14",
+          pillar: "web-stack-and-commerce",
+          title: "Marketing CRM, Email Automation & Live Chat Stack (9.0M+ Sites)",
+          description: "23 Marketing CRM, Email Automation & Live Chat platforms across 5 rank tiers & Top 20 countries.",
+          rows: 321,
+          columns_count: 13,
+          parquet_bytes: 16993,
+          parquet_sha256: "c7dff71949992c909419e3c7774d37403e872b485eaef938d341123dc2895e04",
+          files: {
+            hf_parquet_url: "https://huggingface.co/datasets/sumlator/marketing-crm-and-live-chat-stack-9m/resolve/main/data/marketing-crm-and-live-chat-stack-9m.parquet",
+            hf_csv_url: "https://huggingface.co/datasets/sumlator/marketing-crm-and-live-chat-stack-9m/resolve/main/data/marketing-crm-and-live-chat-stack-9m.csv",
+            kaggle_dataset_url: "https://www.kaggle.com/datasets/sumlator/marketing-crm-and-live-chat-stack-9m"
+          },
+          duckdb_oneliner: "duckdb -c \"SELECT tool_name, sites, share_pct, tier_vs_all_skew_x FROM read_parquet('https://huggingface.co/datasets/sumlator/marketing-crm-and-live-chat-stack-9m/resolve/main/data/marketing-crm-and-live-chat-stack-9m.parquet') WHERE record_type='rank_tier' AND cohort_key='all' ORDER BY sites DESC LIMIT 12;\"",
+          columns: [{ name: "tool_name", type: "large_string" }, { name: "sites", type: "int64" }, { name: "share_pct", type: "double" }]
+        }
+      ];
+
+      var allDatasets = FALLBACK_DS.slice();
+      var filteredDatasets = FALLBACK_DS.slice();
+
+      function el(tag, cls, txt) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (txt !== undefined && txt !== null) n.textContent = String(txt);
+        return n;
+      }
+
+      function clearNode(n) {
+        while (n.firstChild) n.removeChild(n.firstChild);
+      }
+
+      function currentDataset() {
+        var idx = Number(document.getElementById("ds-select").value || 0);
+        return filteredDatasets[idx] || filteredDatasets[0] || allDatasets[0];
+      }
+
+      function renderSelected() {
+        var ds = currentDataset();
+        if (!ds) return;
+        var mode = document.getElementById("recipe-mode").value;
+        var pqUrl = (ds.files && (ds.files.hf_parquet_url || ds.files.github_parquet_url)) || "";
+        var csvUrl = (ds.files && (ds.files.hf_csv_url || ds.files.github_csv_url)) || "";
+        var kaggleUrl = (ds.files && ds.files.kaggle_dataset_url) || "";
+
+        var code = "";
+        if (mode === "oneliner") {
+          code = ds.duckdb_oneliner || ('duckdb -c "SELECT * FROM read_parquet(\'' + pqUrl + '\') LIMIT 20;"');
+        } else if (mode === "summarize") {
+          code = 'duckdb -c "INSTALL httpfs; LOAD httpfs; SUMMARIZE SELECT * FROM read_parquet(\'' + pqUrl + '\');"';
+        } else if (mode === "export") {
+          code = 'duckdb -c "COPY (SELECT * FROM read_parquet(\'' + pqUrl + '\')) TO \'' + ds.id + '.csv\' (HEADER, DELIMITER \',\');"';
+        } else {
+          code = [
+            "import duckdb",
+            "from sumlator import SumlatorClient",
+            "",
+            'df = duckdb.sql("SELECT * FROM read_parquet(\'' + pqUrl + '\') LIMIT 25").df()',
+            "print(df.head())",
+            "",
+            "# Pair with live zero-auth API lookups:",
+            "client = SumlatorClient()",
+            'profile = client.domain("cloudflare.com")',
+            'print("Live rank:", profile.get("global_rank"))'
+          ].join("\n");
+        }
+        document.getElementById("recipe-output").textContent = code;
+
+        document.getElementById("meta-title").textContent = ds.title || ds.id;
+        document.getElementById("meta-wave").textContent = (ds.wave || "CC BY 4.0") + " · " + (ds.pillar || "open-data");
+        document.getElementById("meta-desc").textContent = ds.description || "";
+
+        var grid = document.getElementById("meta-grid");
+        clearNode(grid);
+        [
+          ["Rows", Number(ds.rows || 0).toLocaleString()],
+          ["Columns", String(ds.columns_count || (ds.columns ? ds.columns.length : 0))],
+          ["Parquet Size", ds.parquet_bytes ? (Math.round(ds.parquet_bytes / 102.4) / 10) + " KB" : "-"],
+          ["SHA-256", ds.parquet_sha256 ? ds.parquet_sha256.slice(0, 16) + "..." : "-"]
+        ].forEach(function (pair) {
+          var b = el("div", "meta-box");
+          b.appendChild(el("div", "meta-label", pair[0]));
+          b.appendChild(el("div", "meta-val", pair[1]));
+          grid.appendChild(b);
+        });
+
+        var links = document.getElementById("meta-links");
+        clearNode(links);
+        [
+          ["HF Parquet ↗", pqUrl],
+          ["HF CSV ↗", csvUrl],
+          ["Kaggle Dataset ↗", kaggleUrl],
+          ["Zenodo Concept DOI ↗", "https://doi.org/10.5281/zenodo.25889301"]
+        ].forEach(function (pair) {
+          if (!pair[1]) return;
+          var a = el("a", "", pair[0]);
+          a.href = pair[1];
+          a.target = "_blank";
+          a.rel = "noopener";
+          links.appendChild(a);
+        });
+
+        var cols = Array.isArray(ds.columns) ? ds.columns : [];
+        document.getElementById("meta-cols").textContent = cols.length
+          ? cols.map(function (c) { return c.name + " : " + c.type; }).join("\n")
+          : "Run SUMMARIZE in DuckDB to inspect schema.";
+      }
+
+      function applyFilter() {
+        var pillar = document.getElementById("pillar-filter").value;
+        var q = (document.getElementById("ds-search").value || "").trim().toLowerCase();
+        filteredDatasets = allDatasets.filter(function (ds) {
+          if (pillar !== "all" && ds.pillar !== pillar) return false;
+          if (q && (String(ds.id || "") + " " + String(ds.title || "") + " " + String(ds.description || "")).toLowerCase().indexOf(q) < 0) return false;
+          return true;
+        });
+        if (!filteredDatasets.length) filteredDatasets = allDatasets.slice(0, 1);
+
+        var sel = document.getElementById("ds-select");
+        clearNode(sel);
+        filteredDatasets.forEach(function (ds, i) {
+          var opt = el("option", "", (ds.index || (i + 1)) + ". " + (ds.title || ds.id) + " (" + Number(ds.rows || 0).toLocaleString() + " rows)");
+          opt.value = String(i);
+          sel.appendChild(opt);
+        });
+        renderSelected();
+      }
+
+      function renderNotebooks(notebooks) {
+        var tbody = document.getElementById("nb-tbody");
+        clearNode(tbody);
+        notebooks.forEach(function (nb) {
+          var tr = document.createElement("tr");
+          tr.appendChild(el("td", "", "#" + nb.id));
+          tr.appendChild(el("td", "", nb.title));
+          tr.appendChild(el("td", "", String(nb.charts || 3)));
+          var tdLinks = document.createElement("td");
+          if (nb.kaggle_url) {
+            var ka = el("a", "", "Kaggle ↗");
+            ka.href = nb.kaggle_url;
+            ka.target = "_blank";
+            ka.rel = "noopener";
+            tdLinks.appendChild(ka);
+          }
+          if (nb.colab_url) {
+            tdLinks.appendChild(document.createTextNode(" · "));
+            var ca = el("a", "", "Colab ↗");
+            ca.href = nb.colab_url;
+            ca.target = "_blank";
+            ca.rel = "noopener";
+            tdLinks.appendChild(ca);
+          }
+          tr.appendChild(tdLinks);
+          tbody.appendChild(tr);
+        });
+      }
+
+      async function loadCatalog() {
+        var status = document.getElementById("catalog-status");
+        try {
+          var res = await fetch(CATALOG_URL, { headers: { Accept: "application/json" } });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          var cat = await res.json();
+          if (Array.isArray(cat.datasets) && cat.datasets.length) {
+            allDatasets = cat.datasets;
+            var pillars = {};
+            allDatasets.forEach(function (ds) { if (ds.pillar) pillars[ds.pillar] = true; });
+            var pf = document.getElementById("pillar-filter");
+            clearNode(pf);
+            var allOpt = el("option", "", "All Pillars (" + allDatasets.length + " Datasets)");
+            allOpt.value = "all";
+            pf.appendChild(allOpt);
+            Object.keys(pillars).sort().forEach(function (p) {
+              var opt = el("option", "", p);
+              opt.value = p;
+              pf.appendChild(opt);
+            });
+            applyFilter();
+          }
+          if (Array.isArray(cat.notebooks) && cat.notebooks.length) {
+            renderNotebooks(cat.notebooks);
+          }
+          status.textContent = "Live CATALOG.json loaded: " + allDatasets.length + " CC BY 4.0 datasets · " + (cat.notebooks ? cat.notebooks.length : 15) + " public notebooks.";
+        } catch (err) {
+          applyFilter();
+          status.textContent = "Using embedded fallback manifest (live fetch error: " + (err && err.message ? err.message : "network") + ").";
+        }
+      }
+
+      document.getElementById("pillar-filter").addEventListener("change", applyFilter);
+      document.getElementById("ds-search").addEventListener("input", applyFilter);
+      document.getElementById("ds-select").addEventListener("change", renderSelected);
+      document.getElementById("recipe-mode").addEventListener("change", renderSelected);
+
+      document.getElementById("copy-recipe-btn").addEventListener("click", function () {
+        var btn = this;
+        var text = document.getElementById("recipe-output").textContent || "";
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(val).then(function () {
-            btn.textContent = 'Copied!';
-            setTimeout(function () { btn.textContent = orig; }, 1400);
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = "Copied!";
+            setTimeout(function () { btn.textContent = "Copy Recipe"; }, 1400);
           });
         }
       });
-    });
-    var input = document.getElementById('q-filter');
-    var countEl = document.getElementById('q-count');
-    var cards = Array.prototype.slice.call(document.querySelectorAll('#q-grid .card'));
-    if (input && countEl) {
-      input.addEventListener('input', function () {
-        var q = (input.value || '').trim().toLowerCase();
-        var shown = 0;
-        cards.forEach(function (c) {
-          var hay = c.getAttribute('data-search') || '';
-          var ok = !q || hay.indexOf(q) !== -1;
-          c.style.display = ok ? '' : 'none';
-          if (ok) shown += 1;
+
+      var toggle = document.getElementById("theme-toggle");
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          var root = document.documentElement;
+          var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+          root.setAttribute("data-theme", next);
+          toggle.textContent = next === "light" ? "Dark" : "Light";
         });
-        countEl.textContent = 'Showing ' + shown + ' of ' + cards.length + ' queries';
-      });
-    }
+      }
+
+      loadCatalog();
+    })();
   </script>
 </body>
 </html>
