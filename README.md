@@ -3,13 +3,13 @@
 [![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-000000.svg)](LICENSE)
 [![Data License: CC BY 4.0](https://img.shields.io/badge/Data%20License-CC%20BY%204.0-000000.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25889301.svg)](https://doi.org/10.5281/zenodo.25889301)
-[![Datasets: 36 Live Parquet](https://img.shields.io/badge/Parquet%20Datasets-44%20Live-000000.svg)](https://github.com/sumlator/sumlator-open-datasets)
+[![Datasets: 36 Live Parquet](https://img.shields.io/badge/Parquet%20Datasets-48%20Live-000000.svg)](https://github.com/sumlator/sumlator-open-datasets)
 [![DuckDB httpfs](https://img.shields.io/badge/DuckDB-httpfs%20Verified-000000.svg)](scripts/run_all.py)
-[![Hugging Face Hub](https://img.shields.io/badge/Hugging%20Face-32%20Repos%20%C2%B7%2044%20Datasets-000000.svg)](https://huggingface.co/sumlator)
-[![Kaggle Datasets](https://img.shields.io/badge/Kaggle-32%20Datasets%20%C2%B7%2015%20Notebooks-000000.svg)](https://www.kaggle.com/datasets/sumlator)
+[![Hugging Face Hub](https://img.shields.io/badge/Hugging%20Face-36%20Repos%20%C2%B7%2048%20Datasets-000000.svg)](https://huggingface.co/sumlator)
+[![Kaggle Datasets](https://img.shields.io/badge/Kaggle-36%20Datasets%20%C2%B7%2017%20Notebooks-000000.svg)](https://www.kaggle.com/datasets/sumlator)
 [![PyPI sumlator](https://img.shields.io/badge/PyPI-pip%20install%20sumlator-000000.svg)](https://pypi.org/project/sumlator/)
 
-Reproducible **DuckDB `httpfs`** SQL recipes and copy-paste 1-liners querying **44 live CC BY 4.0 Parquet datasets** (Permanent CERN Zenodo DOI [`10.5281/zenodo.25889301`](https://doi.org/10.5281/zenodo.25889301)) exported from **[Sumlator (sumlator.com)](https://sumlator.com)** — an Open Web Intelligence platform uniting **Multi-Source Website Rankings (`19.5M+` domains / `9` sources / `238` countries)**, **Raw Web Stack Search (`9.0M+` deep-crawled sites + `126.1M` backlinks)**, **Tech Stack & Infrastructure Intelligence (`50,000+` signatures)**, and **Security / OSINT / AI-Readiness** — directly over HTTPS with **zero downloads, zero API keys, zero login**.
+Reproducible **DuckDB `httpfs`** SQL recipes and copy-paste 1-liners querying **48 live CC BY 4.0 Parquet datasets** (Permanent CERN Zenodo DOI [`10.5281/zenodo.25889301`](https://doi.org/10.5281/zenodo.25889301)) exported from **[Sumlator (sumlator.com)](https://sumlator.com)** — an Open Web Intelligence platform uniting **Multi-Source Website Rankings (`19.5M+` domains / `9` sources / `238` countries)**, **Raw Web Stack Search (`9.0M+` deep-crawled sites + `126.1M` backlinks)**, **Tech Stack & Infrastructure Intelligence (`50,000+` signatures)**, and **Security / OSINT / AI-Readiness** — directly over HTTPS with **zero downloads, zero API keys, zero login**.
 
 - **Interactive Cookbook Portal (GitHub Pages):** https://sumlator.github.io/sumlator-duckdb-cookbook/
 - **Interactive Web Explorer (Raw HTML/Header/Tech Search):** https://sumlator.com/explorer
@@ -46,9 +46,9 @@ WHERE record_type = 'country_spof' ORDER BY zero_big4_sovereign_all4_pct DESC LI
 
 ---
 
-## Interactive Python + DuckDB Notebooks (15 Live Public Kaggle & Google Colab Mirrors)
+## Interactive Python + DuckDB Notebooks (17 Live Public Kaggle & Google Colab Mirrors)
 
-Prefer visual charts & pandas tables alongside DuckDB SQL? Launch any of our **15 pre-executed Jupyter notebooks** (`46` embedded matplotlib charts) directly on **Kaggle Notebooks** (live public, zero setup) or **Google Colab** (streams live Hugging Face ZSTD Parquet via DuckDB `httpfs`, zero downloads):
+Prefer visual charts & pandas tables alongside DuckDB SQL? Launch any of our **17 pre-executed Jupyter notebooks** (`52` embedded matplotlib charts) directly on **Kaggle Notebooks** (live public, zero setup) or **Google Colab** (streams live Hugging Face ZSTD Parquet via DuckDB `httpfs`, zero downloads):
 
 | Notebook | Coverage & Real Findings | Launch |
 |---|---|---|
@@ -67,6 +67,8 @@ Prefer visual charts & pandas tables alongside DuckDB SQL? Launch any of our **1
 | **Email MX DMARC Enforcement & Schema.org (`9.0M+` Sites)** | `M365 70.9%` vs `Google Workspace 56.1%` dual SPF+DMARC, `Barracuda 86%`/`Mimecast 83.5%`, `2.57M` JSON-LD sites (`WebSite 82.3%`, `Corporation 7.98x`) + `pip install sumlator` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumlator/sumlator-open-datasets/blob/main/notebooks/13_email_mx_dmarc_enforcement_and_schema_org_9m.ipynb) [![Kaggle](https://img.shields.io/badge/Kaggle-Notebook-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/code/sumlator/email-mx-dmarc-enforcement-and-schema-org-9m) |
 | **Marketing CRM, Live Chat & Programmatic AdTech (`9.0M+` Sites)** | `Mailchimp 68K`, `HubSpot 67K`, `Klaviyo 48K`, `Meta Pixel 303K`, `AdSense 171K`, `GAM 73K`, `Magnite`/`PubMatic`/`Prebid.js` + `pip install sumlator` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumlator/sumlator-open-datasets/blob/main/notebooks/14_marketing_crm_chat_and_adtech_monetization_9m.ipynb) [![Kaggle](https://img.shields.io/badge/Kaggle-Notebook-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/code/sumlator/marketing-crm-chat-and-adtech-monetization-9m) |
 | **Web Fonts, CSS/UI Libs & Video Embeds CrUX CWV (`9.0M+` Sites)** | Real CrUX Mobile CWV (`Alpine 55.4%`, `jQuery 50.9%`, `Bootstrap 46.0%`, `Tailwind 35.8%`, `Lottie 33.3%`, `MUI 13.6%`) + `YouTube`/`Vimeo`/`Video.js`/`Mux` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumlator/sumlator-open-datasets/blob/main/notebooks/15_web_fonts_css_ui_libs_and_video_cwv_impact_9m.ipynb) [![Kaggle](https://img.shields.io/badge/Kaggle-Notebook-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/code/sumlator/web-fonts-css-ui-libs-and-video-cwv-impact-9m) |
+| **Analytics, Tag Managers & Cookie Consent CMP Privacy CWV (`9.0M+` Sites)** | `GTM 1.82M (43.3% CWV)` vs `Matomo 61.4%`, GDPR 25 countries (`IT 30.3%`, `ES 20.0%`), `Cookiebot 54.7%` vs `OneTrust 30.6%` + `pip install sumlator` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumlator/sumlator-open-datasets/blob/main/notebooks/16_analytics_tag_managers_and_cmp_privacy_cwv_9m.ipynb) [![Kaggle](https://img.shields.io/badge/Kaggle-Notebook-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/code/sumlator/analytics-tag-managers-and-cmp-privacy-cwv-9m) |
+| **TLS CAs, DNSSEC/CAA & E-Commerce CWV Security (`9.0M+` Sites)** | `5.87M` TLS CAs (`Let's Encrypt` vs `DigiCert`/`Amazon`/`HARICA` Top-10K + DNSSEC/CAA) + 16 E-Commerce platforms (`Shopify 89.4% A/A+` vs `WooCommerce 40.4% CWV`) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumlator/sumlator-open-datasets/blob/main/notebooks/17_tls_ca_dnssec_and_ecommerce_cwv_security_9m.ipynb) [![Kaggle](https://img.shields.io/badge/Kaggle-Notebook-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/code/sumlator/tls-ca-dnssec-and-ecommerce-cwv-security-9m) |
 
 ---
 
