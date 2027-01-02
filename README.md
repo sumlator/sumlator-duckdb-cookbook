@@ -6,7 +6,7 @@
 [![Datasets: 36 Live Parquet](https://img.shields.io/badge/Parquet%20Datasets-36%20Live-000000.svg)](https://github.com/sumlator/sumlator-open-datasets)
 [![DuckDB httpfs](https://img.shields.io/badge/DuckDB-httpfs%20Verified-000000.svg)](scripts/run_all.py)
 [![Hugging Face Hub](https://img.shields.io/badge/Hugging%20Face-24%20Repos%20%C2%B7%2036%20Datasets-000000.svg)](https://huggingface.co/sumlator)
-[![Kaggle Datasets](https://img.shields.io/badge/Kaggle-24%20Datasets%20%C2%B7%2010%20Notebooks-000000.svg)](https://www.kaggle.com/datasets/sumlator)
+[![Kaggle Datasets](https://img.shields.io/badge/Kaggle-24%20Datasets%20%C2%B7%2011%20Notebooks-000000.svg)](https://www.kaggle.com/datasets/sumlator)
 [![PyPI sumlator](https://img.shields.io/badge/PyPI-pip%20install%20sumlator-000000.svg)](https://pypi.org/project/sumlator/)
 
 Reproducible **DuckDB `httpfs`** SQL recipes and copy-paste 1-liners querying **36 live CC BY 4.0 Parquet datasets** (Permanent CERN Zenodo DOI [`10.5281/zenodo.25889302`](https://doi.org/10.5281/zenodo.25889302)) exported from **[Sumlator (sumlator.com)](https://sumlator.com)** — an Open Web Intelligence platform uniting **Multi-Source Website Rankings (`19.5M+` domains / `9` sources / `238` countries)**, **Raw Web Stack Search (`8.9M+` deep-crawled sites + `126.1M` backlinks)**, **Tech Stack & Infrastructure Intelligence (`9,200+` signatures)**, and **Security / OSINT / AI-Readiness** — directly over HTTPS with **zero downloads, zero API keys, zero login**.
@@ -16,7 +16,7 @@ Reproducible **DuckDB `httpfs`** SQL recipes and copy-paste 1-liners querying **
 - **Open Datasets Portal & Methodology:** https://sumlator.com/datasets
 - **SHA-256 Empirical Research Reports:** https://sumlator.com/reports
 - **API & Zero-Auth MCP Server Docs:** https://sumlator.com/developers
-- **Upstream Parquet & CSV Repository:** https://github.com/sumlator/sumlator-open-datasets
+- **Upstream Parquet & CSV Repository:** https://github.com/sumlator/sumlator-open-datasets ([`2027-01/CATALOG.json`](https://raw.githubusercontent.com/sumlator/sumlator-open-datasets/main/2027-01/CATALOG.json) · [`2027-01/DATA_DICTIONARY.md`](https://github.com/sumlator/sumlator-open-datasets/blob/main/2027-01/DATA_DICTIONARY.md))
 - **Hugging Face Hub (`hf://` Direct DuckDB Mirror):** https://huggingface.co/sumlator · https://huggingface.co/datasets/sumlator/sumlator-open-web-datasets
 - **Kaggle Open Datasets Mirror (`8` Public Repos · `20` CC BY 4.0 Parquet Sets):** https://www.kaggle.com/datasets/sumlator/sumlator-open-web-datasets-2026-12
 
@@ -46,9 +46,9 @@ WHERE record_type = 'country_spof' ORDER BY zero_big4_sovereign_all4_pct DESC LI
 
 ---
 
-## Interactive Python + DuckDB Notebooks (10 Live Public Kaggle & Google Colab Mirrors)
+## Interactive Python + DuckDB Notebooks (11 Live Public Kaggle & Google Colab Mirrors)
 
-Prefer visual charts & pandas tables alongside DuckDB SQL? Launch any of our **10 pre-executed Jupyter notebooks** (`30` embedded matplotlib charts) directly on **Kaggle Notebooks** (live public, zero setup) or **Google Colab** (streams live Hugging Face ZSTD Parquet via DuckDB `httpfs`, zero downloads):
+Prefer visual charts & pandas tables alongside DuckDB SQL? Launch any of our **11 pre-executed Jupyter notebooks** (`34` embedded matplotlib charts) directly on **Kaggle Notebooks** (live public, zero setup) or **Google Colab** (streams live Hugging Face ZSTD Parquet via DuckDB `httpfs`, zero downloads):
 
 | Notebook | Coverage & Real Findings | Launch |
 |---|---|---|
@@ -62,6 +62,7 @@ Prefer visual charts & pandas tables alongside DuckDB SQL? Launch any of our **1
 | **JS Frameworks CrUX CWV & E-Commerce Stack** | `Next.js 15.86%` Top-1K (`4.88×` skew) + real CrUX Mobile CWV + 16 e-commerce platforms across 35 countries + `pip install sumlator` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumlator/sumlator-open-datasets/blob/main/notebooks/08_js_frameworks_cwv_and_global_ecommerce_stack.ipynb) [![Kaggle](https://img.shields.io/badge/Kaggle-Notebook-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/code/sumlator/js-frameworks-cwv-and-ecommerce-stack) |
 | **Web Servers & Global Protocol Modernization** | `Cloudflare 39.28%` (`81.7%` HTTP/3), `Nginx 14.2%` Top-1K + 201-country IPv6/HTTP3/DNSSEC/CAA index + `pip install sumlator` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumlator/sumlator-open-datasets/blob/main/notebooks/09_web_servers_and_global_protocol_modernization.ipynb) [![Kaggle](https://img.shields.io/badge/Kaggle-Notebook-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/code/sumlator/web-servers-and-protocol-modernization) |
 | **Web Analytics, Privacy & Payment Gateways** | 17 analytics/privacy tools (`GTM`, `GA4`, `Matomo`, `Plausible`, `PostHog`) + 16 Fintech checkout rails (`Stripe`, `Apple Pay`, `Shop Pay`, `Klarna`) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumlator/sumlator-open-datasets/blob/main/notebooks/10_web_analytics_and_payment_gateways_global.ipynb) [![Kaggle](https://img.shields.io/badge/Kaggle-Notebook-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/code/sumlator/web-analytics-and-payment-gateways-global) |
+| **State of the Live Web 2027 — Master Report (4 Pillars)** | Synthesizes all `36` datasets (`19.5M+` 9-source rankings & TLD economy, CrUX CWV & `Stripe 66.67%` Top-1K, `NL 50.0` 201-country protocols, `Gaming +18.5pp` AI split) + `pip install sumlator` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumlator/sumlator-open-datasets/blob/main/notebooks/11_state_of_the_live_web_2027_master_report.ipynb) [![Kaggle](https://img.shields.io/badge/Kaggle-Notebook-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/code/sumlator/state-of-the-live-web-2027-master-report) |
 
 ---
 
